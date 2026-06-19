@@ -22,3 +22,10 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Agent data folder
+/brain
+
+# Microsoft Word temporary files
+/docs/~$*
+~$*.docx
