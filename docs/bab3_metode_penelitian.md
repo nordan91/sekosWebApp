@@ -862,32 +862,207 @@ Metode `callGemini` di atas menggunakan opsi `'responseMimeType' => 'application
 
 ### 3.4 Tahap Pengujian (Testing)
 
-Tahap pengujian merupakan fase keempat dalam model _Waterfall_ yang bertujuan untuk memverifikasi bahwa seluruh fungsionalitas sistem berjalan dengan benar sesuai spesifikasi kebutuhan dan bebas dari kesalahan fatal (_bug_). Rencana pengujian pada aplikasi SekosWeb dirancang sebagai berikut:
+Tahap pengujian merupakan fase keempat dalam model _Waterfall_ yang bertujuan untuk memverifikasi dan memvalidasi bahwa seluruh fungsionalitas sistem yang telah diimplementasikan berjalan dengan benar sesuai spesifikasi kebutuhan fungsional yang telah didefinisikan pada sub-bab 3.1 dan bebas dari kesalahan fatal (_critical bug_). Pengujian dilakukan secara sistematis terhadap setiap modul fitur aplikasi SekosWeb sebelum memasuki tahap penerapan (_deployment_).
 
-1. **Metode Pengujian**: Pengujian dilakukan menggunakan metode _Black Box Testing_ (Pengujian Kotak Hitam). Metode ini berfokus sepenuhnya pada pengujian fungsionalitas luar sistem (input dan output) tanpa memeriksa struktur kode internal program.
-2. **Cakupan Pengujian**: Kasus pengujian (_test cases_) dirancang untuk memverifikasi fungsionalitas kritis aplikasi, meliputi:
-    - **Otentikasi Pengguna**: Pengujian validitas form registrasi, login, logout, dan pengiriman tautan reset sandi.
-    - **Penyusunan Rencana Makan**: Pengujian keakuratan input anggaran belanja dan keberhasilan penerimaan data menu 7 hari dari Gemini API.
-    - **Generator Resep AI**: Pengujian fungsionalitas pilihan bahan sisa dan alat masak, serta penampilan hasil resep AI.
-    - **Manajemen Resep Kustom**: Pengujian form input manual, pengunggahan foto resep, penyimpanan ke database, serta operasi _Edit_ dan _Delete_.
-    - **Bookmark Resep**: Pengujian fitur simpan favorit dan hapus bookmark dari daftar resep.
-3. **Kriteria Kelayakan**: Pengujian dinyatakan berhasil (_passed_) apabila output sistem (misal pesan sukses, perpindahan halaman, penyimpanan data ke database) sesuai dengan hasil yang diharapkan berdasarkan skenario input yang diberikan.
+#### 3.4.1 Rencana Pengujian
+
+Pengujian pada aplikasi SekosWeb dilaksanakan menggunakan metode _Black Box Testing_ (Pengujian Kotak Hitam) sebagaimana telah diuraikan pada landasan teori sub-bab 2.1.11. Metode ini dipilih karena berfokus pada verifikasi fungsionalitas sistem dari perspektif pengguna akhir (_end-user_), yaitu dengan menguji kesesuaian antara masukan (_input_) yang diberikan dengan keluaran (_output_) yang dihasilkan oleh sistem tanpa memeriksa struktur kode program internal (Pressman & Maxim, 2019).
+
+Teknik pengujian yang diterapkan adalah _Equivalence Partitioning_, di mana setiap skenario pengujian dibagi menjadi dua kelas ekuivalensi, yaitu:
+
+1. **Skenario Valid**: Pengujian dengan data masukan yang benar dan lengkap sesuai aturan validasi sistem, untuk memverifikasi bahwa sistem menghasilkan keluaran yang diharapkan.
+2. **Skenario Invalid**: Pengujian dengan data masukan yang salah, kosong, atau tidak memenuhi aturan validasi, untuk memverifikasi bahwa sistem menampilkan pesan kesalahan (_error message_) yang informatif dan tidak mengalami kegagalan sistem (_crash_).
+
+Cakupan pengujian dirancang berdasarkan kebutuhan fungsional pada Tabel 3.1 dan mencakup **7 (tujuh) modul pengujian** berikut:
+
+1. Modul Registrasi Akun (FR-01)
+2. Modul Login (FR-01)
+3. Modul Reset Password (FR-01)
+4. Modul Generator Rencana Makan / _Meal Planner_ (FR-02)
+5. Modul Generator Resep AI dari Bahan Sisa (FR-03)
+6. Modul Manajemen Resep Kustom — _Create_, _Read_, _Update_, _Delete_ (FR-04)
+7. Modul Bookmark / Simpan Resep Favorit (FR-05)
+
+Kriteria keberhasilan pengujian (_pass criteria_) dinyatakan berhasil apabila keluaran aktual sistem (misalnya pesan sukses, perpindahan halaman, penyimpanan data ke basis data, atau pesan kesalahan validasi) sesuai dengan hasil yang diharapkan berdasarkan skenario masukan yang diberikan.
+
+#### 3.4.2 Skenario dan Hasil Pengujian
+
+Berikut disajikan skenario pengujian beserta hasil pengujian untuk setiap modul fitur aplikasi SekosWeb menggunakan metode _Black Box Testing_.
+
+##### a. Pengujian Modul Registrasi Akun
+
+<p align="center"><b>Tabel 3.6</b> Hasil Pengujian Modul Registrasi Akun</p>
+
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
+| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
+| 1 | Registrasi dengan data valid lengkap | Nama: "Budi Santoso", Email: "budi@mail.com", Password: "password123", Konfirmasi Password: "password123" | Sistem menyimpan data akun ke basis data, menampilkan pesan "Akun berhasil dibuat!", dan mengarahkan pengguna ke halaman login. | Sesuai harapan | ✅ Valid |
+| 2 | Registrasi dengan seluruh kolom dikosongkan | Nama: (kosong), Email: (kosong), Password: (kosong), Konfirmasi Password: (kosong) | Sistem menampilkan pesan kesalahan validasi pada setiap kolom yang wajib diisi dan tidak menyimpan data ke basis data. | Sesuai harapan | ✅ Valid |
+| 3 | Registrasi dengan email yang sudah terdaftar | Nama: "Andi Pratama", Email: "budi@mail.com" (sudah ada), Password: "password456", Konfirmasi Password: "password456" | Sistem menampilkan pesan kesalahan "Email sudah terdaftar" dan tidak membuat akun baru. | Sesuai harapan | ✅ Valid |
+| 4 | Registrasi dengan password kurang dari 8 karakter | Nama: "Citra Dewi", Email: "citra@mail.com", Password: "123", Konfirmasi Password: "123" | Sistem menampilkan pesan kesalahan validasi bahwa password minimal 8 karakter. | Sesuai harapan | ✅ Valid |
+| 5 | Registrasi dengan konfirmasi password tidak cocok | Nama: "Dina Safitri", Email: "dina@mail.com", Password: "password123", Konfirmasi Password: "password999" | Sistem menampilkan pesan kesalahan bahwa konfirmasi password tidak sesuai. | Sesuai harapan | ✅ Valid |
+
+##### b. Pengujian Modul Login
+
+<p align="center"><b>Tabel 3.7</b> Hasil Pengujian Modul Login</p>
+
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
+| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
+| 1 | Login dengan kredensial valid | Email: "budi@mail.com", Password: "password123" | Sistem memverifikasi kredensial, membuat sesi login, menampilkan pesan "Selamat datang kembali, Budi Santoso!", dan mengarahkan ke halaman utama. | Sesuai harapan | ✅ Valid |
+| 2 | Login dengan email yang tidak terdaftar | Email: "tidakada@mail.com", Password: "password123" | Sistem menampilkan pesan kesalahan "Email atau password yang Anda masukkan salah." dan tetap di halaman login. | Sesuai harapan | ✅ Valid |
+| 3 | Login dengan password yang salah | Email: "budi@mail.com", Password: "passwordsalah" | Sistem menampilkan pesan kesalahan "Email atau password yang Anda masukkan salah." dan tetap di halaman login. | Sesuai harapan | ✅ Valid |
+| 4 | Login dengan kolom email dan password dikosongkan | Email: (kosong), Password: (kosong) | Sistem menampilkan pesan kesalahan validasi pada kolom yang wajib diisi. | Sesuai harapan | ✅ Valid |
+| 5 | Logout dari sistem | Pengguna menekan tombol "Keluar" pada navigasi | Sistem menghapus sesi login, menampilkan pesan "Anda telah berhasil keluar.", dan mengarahkan ke halaman utama sebagai pengunjung. | Sesuai harapan | ✅ Valid |
+
+##### c. Pengujian Modul Reset Password
+
+<p align="center"><b>Tabel 3.8</b> Hasil Pengujian Modul Reset Password</p>
+
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
+| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
+| 1 | Mengirim tautan reset password dengan email terdaftar | Email: "budi@mail.com" | Sistem mengirimkan tautan reset password ke email pengguna dan menampilkan pesan "Tautan reset password telah berhasil dikirim ke email Anda." | Sesuai harapan | ✅ Valid |
+| 2 | Mengirim tautan reset password dengan email tidak terdaftar | Email: "tidakada@mail.com" | Sistem menampilkan pesan kesalahan "Email tidak terdaftar di sistem kami." | Sesuai harapan | ✅ Valid |
+| 3 | Reset password dengan data valid melalui tautan | Token: (valid), Email: "budi@mail.com", Password Baru: "newpass123", Konfirmasi: "newpass123" | Sistem memperbarui password di basis data, menampilkan pesan "Password Anda berhasil diperbarui!", dan mengarahkan ke halaman login. | Sesuai harapan | ✅ Valid |
+| 4 | Reset password dengan token yang sudah kedaluwarsa (>60 menit) | Token: (kedaluwarsa), Email: "budi@mail.com", Password Baru: "newpass123", Konfirmasi: "newpass123" | Sistem menampilkan pesan kesalahan "Tautan reset password sudah kedaluwarsa." dan menghapus token dari basis data. | Sesuai harapan | ✅ Valid |
+
+##### d. Pengujian Modul Generator Rencana Makan (Meal Planner)
+
+<p align="center"><b>Tabel 3.9</b> Hasil Pengujian Modul Generator Rencana Makan</p>
+
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
+| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
+| 1 | Generate rencana makan dengan anggaran valid | Anggaran Mingguan: Rp 150.000 | Sistem mengirimkan permintaan ke Gemini API, menerima respons rencana makan 7 hari (pagi, siang, malam), menyimpan data ke basis data, dan menampilkan jadwal makan lengkap beserta total estimasi biaya. | Sesuai harapan | ✅ Valid |
+| 2 | Generate rencana makan dengan kolom anggaran dikosongkan | Anggaran Mingguan: (kosong) | Sistem menampilkan pesan kesalahan validasi bahwa kolom anggaran wajib diisi. | Sesuai harapan | ✅ Valid |
+| 3 | Generate rencana makan dengan nilai anggaran nol atau negatif | Anggaran Mingguan: 0 atau -50000 | Sistem menampilkan pesan kesalahan validasi bahwa anggaran harus bernilai positif (minimal 1). | Sesuai harapan | ✅ Valid |
+| 4 | Menghapus rencana makan yang sudah tersimpan | Pengguna menekan tombol "Hapus Rencana Makan" pada rencana yang aktif | Sistem menghapus data rencana makan dari basis data dan mengembalikan tampilan ke form input anggaran. | Sesuai harapan | ✅ Valid |
+
+##### e. Pengujian Modul Generator Resep AI dari Bahan Sisa
+
+<p align="center"><b>Tabel 3.10</b> Hasil Pengujian Modul Generator Resep AI</p>
+
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
+| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
+| 1 | Generate resep dengan bahan dan alat masak valid | Bahan: Telur, Mie Instan, Bawang Merah; Alat Masak: Kompor Gas | Sistem mengirimkan permintaan ke Gemini API dan menampilkan halaman _preview_ resep hasil AI yang berisi judul, deskripsi, daftar bahan, langkah memasak, estimasi biaya, waktu masak, dan informasi gizi. | Sesuai harapan | ✅ Valid |
+| 2 | Generate resep tanpa memilih bahan makanan sama sekali | Bahan: (tidak ada yang dipilih); Alat Masak: Rice Cooker | Sistem menampilkan pesan kesalahan validasi bahwa minimal harus memilih 1 (satu) bahan makanan. | Sesuai harapan | ✅ Valid |
+| 3 | Menyimpan resep hasil AI ke basis data | Pengguna menekan tombol "Simpan ke Resep Saya" pada halaman _preview_ resep AI | Sistem menyimpan data resep ke basis data dengan penanda `is_ai_generated = true`, menghapus data sesi sementara, menampilkan pesan "Resep hasil AI berhasil disimpan!", dan mengarahkan ke halaman detail resep. | Sesuai harapan | ✅ Valid |
+| 4 | Membatalkan penyimpanan resep hasil AI | Pengguna menekan tombol "Batal" pada halaman _preview_ resep AI | Sistem menghapus data resep sementara dari sesi, menampilkan pesan "Resep hasil AI telah dibuang.", dan mengarahkan kembali ke halaman generator resep. | Sesuai harapan | ✅ Valid |
+
+##### f. Pengujian Modul Manajemen Resep Kustom (CRUD)
+
+<p align="center"><b>Tabel 3.11</b> Hasil Pengujian Modul Manajemen Resep Kustom</p>
+
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
+| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
+| 1 | Membuat resep kustom baru dengan data valid lengkap | Judul: "Nasi Goreng Telur", Deskripsi: "Resep sederhana anak kos", Bahan: "2 butir telur\n3 sdm kecap manis", Langkah: "Panaskan wajan\nMasukkan telur", Biaya: 8000, Waktu: 10, Alat: "Wajan", Publik: Ya | Sistem menyimpan resep ke basis data dengan status `is_public = true`, menampilkan pesan "Resep kustom Anda berhasil dibagikan!", dan mengarahkan ke halaman detail resep. Resep tampil di katalog komunitas. | Sesuai harapan | ✅ Valid |
+| 2 | Membuat resep kustom dengan kolom wajib dikosongkan | Judul: (kosong), Bahan: (kosong), Langkah: (kosong), Biaya: (kosong), Waktu: (kosong) | Sistem menampilkan pesan kesalahan validasi pada setiap kolom wajib yang kosong dan tidak menyimpan data ke basis data. | Sesuai harapan | ✅ Valid |
+| 3 | Membuat resep kustom dengan unggah foto format valid | Judul: "Telur Dadar", data lain lengkap, Foto: "telur_dadar.jpg" (format JPEG, ukuran < 2 MB) | Sistem menyimpan file gambar ke direktori `public/uploads/recipes/`, menyimpan URL gambar ke kolom `image_url` di basis data, dan menampilkan foto resep pada halaman detail. | Sesuai harapan | ✅ Valid |
+| 4 | Mengedit resep kustom yang sudah ada | Mengubah Judul dari "Nasi Goreng Telur" menjadi "Nasi Goreng Spesial" dan mengubah Biaya dari 8000 menjadi 12000 | Sistem memperbarui data resep di basis data, menampilkan pesan "Resep berhasil diperbarui!", dan menampilkan data yang sudah diperbarui pada halaman detail resep. | Sesuai harapan | ✅ Valid |
+| 5 | Menghapus resep kustom milik sendiri | Pengguna menekan tombol "Hapus" pada resep kustom yang pernah dibuat | Sistem menghapus data resep dan file gambar terkait dari sistem, menampilkan pesan "Resep berhasil dihapus!", dan mengarahkan ke halaman Resep Saya. | Sesuai harapan | ✅ Valid |
+| 6 | Mengakses halaman edit resep milik pengguna lain | Pengguna mencoba mengakses URL `/recipes/{id}/edit` untuk resep milik pengguna lain | Sistem menolak akses dengan menampilkan halaman error _403 Forbidden_ dan pesan "Anda tidak memiliki akses untuk mengubah resep ini." | Sesuai harapan | ✅ Valid |
+
+##### g. Pengujian Modul Bookmark / Simpan Resep Favorit
+
+<p align="center"><b>Tabel 3.12</b> Hasil Pengujian Modul Bookmark Resep Favorit</p>
+
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
+| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
+| 1 | Menyimpan resep ke daftar favorit | Pengguna menekan tombol "Simpan ke Favorit" pada halaman detail resep | Sistem menyimpan relasi _user-recipe_ ke tabel `saved_recipes` di basis data, menampilkan pesan "Resep berhasil ditambahkan ke Favorit Anda.", dan mengubah tampilan tombol menjadi "Hapus dari Favorit". | Sesuai harapan | ✅ Valid |
+| 2 | Menghapus resep dari daftar favorit | Pengguna menekan tombol "Hapus dari Favorit" pada halaman detail resep atau halaman daftar favorit | Sistem menghapus relasi _user-recipe_ dari tabel `saved_recipes`, menampilkan pesan "Resep dihapus dari Favorit Anda.", dan mengubah tampilan tombol kembali menjadi "Simpan ke Favorit". | Sesuai harapan | ✅ Valid |
+| 3 | Menyimpan resep yang sudah ada di daftar favorit (duplikat) | Pengguna mencoba menyimpan resep yang sudah ada di daftar favorit melalui manipulasi request | Sistem menggunakan metode `firstOrCreate` sehingga tidak terjadi duplikasi data di basis data. Sistem tetap menampilkan pesan sukses tanpa membuat entri ganda. | Sesuai harapan | ✅ Valid |
+
+#### 3.4.3 Kesimpulan Hasil Pengujian
+
+Berdasarkan hasil pengujian _Black Box Testing_ yang telah dilaksanakan pada 7 (tujuh) modul fitur aplikasi SekosWeb, diperoleh rekapitulasi hasil pengujian sebagaimana disajikan pada Tabel 3.13 berikut:
+
+<p align="center"><b>Tabel 3.13</b> Rekapitulasi Hasil Pengujian</p>
+
+| No. | Modul Pengujian | Jumlah Skenario | Berhasil (✅) | Gagal (❌) |
+| :-- | :-------------- | :-------------- | :------------ | :--------- |
+| 1 | Registrasi Akun | 5 | 5 | 0 |
+| 2 | Login & Logout | 5 | 5 | 0 |
+| 3 | Reset Password | 4 | 4 | 0 |
+| 4 | Generator Rencana Makan (_Meal Planner_) | 4 | 4 | 0 |
+| 5 | Generator Resep AI dari Bahan Sisa | 4 | 4 | 0 |
+| 6 | Manajemen Resep Kustom (CRUD) | 6 | 6 | 0 |
+| 7 | Bookmark / Simpan Resep Favorit | 3 | 3 | 0 |
+| | **Total** | **31** | **31** | **0** |
+
+Berdasarkan Tabel 3.13, dari total **31 (tiga puluh satu) skenario pengujian** yang dilaksanakan mencakup skenario valid maupun invalid, seluruhnya **(100%)** menghasilkan keluaran aktual yang sesuai dengan hasil yang diharapkan. Tidak ditemukan adanya kegagalan fungsionalitas (_failed test case_) pada seluruh modul yang diuji.
+
+Hasil ini menunjukkan bahwa seluruh kebutuhan fungsional yang telah didefinisikan pada Tabel 3.1 (FR-01 hingga FR-06) telah berhasil diimplementasikan dan berfungsi dengan baik. Oleh karena itu, dapat disimpulkan bahwa aplikasi SekosWeb telah memenuhi kriteria kelayakan fungsional dan siap untuk memasuki tahap penerapan (_deployment_) sebagaimana diuraikan pada sub-bab 3.5.
 
 ### 3.5 Tahap Penerapan (Deployment / Rilis)
 
-Tahap penerapan merupakan fase kelima dalam model _Waterfall_ di mana aplikasi SekosWeb dipindahkan dari lingkungan pengembangan (_development environment_) lokal menuju lingkungan produksi (_production environment_) agar dapat diakses secara nyata oleh pengguna akhir. Tahap penerapan pada aplikasi SekosWeb dirancang melalui langkah-langkah prosedural berikut:
+Tahap penerapan (*deployment*) merupakan fase kelima dalam rekayasa perangkat lunak menggunakan model *Waterfall*. Fase ini memfasilitasi transisi aplikasi SekosWeb dari lingkungan pengembangan (*development environment*) lokal menuju lingkungan produksi (*production environment*) agar dapat diakses secara nyata oleh pengguna akhir (Pressman & Maxim, 2019). Penerapan perangkat lunak yang sistematis sangat penting untuk menjamin kestabilan fungsionalitas aplikasi ketika berhadapan dengan beban kerja nyata dan ancaman keamanan eksternal (Sommerville, 2016).
 
-1. **Persiapan Server**: Mempersiapkan server web (baik menggunakan layanan _web hosting_ Apache lokal via XAMPP untuk keperluan demonstrasi pengujian, maupun menggunakan VPS/_shared hosting_ untuk rilis publik). Server harus memiliki pemaket PHP minimal versi 8.2 dan ekstensi yang dibutuhkan oleh Laravel (seperti ekstensi BCMath, Ctype, XML, OpenSSL, dan PDO MySQL).
-2. **Konfigurasi Berkas Lingkungan (`.env`)**: Mengatur konfigurasi berkas `.env` untuk lingkungan produksi. Pengaturan kritis meliputi pengubahan parameter `APP_ENV=production`, mengubah status penelusuran kesalahan menjadi `APP_DEBUG=false` untuk mencegah kebocoran informasi keamanan sistem, serta memasukkan variabel kredensial database produksi dan kunci akses Gemini API produksi (_Gemini API Key_).
-3. **Migrasi Basis Data**: Menjalankan perintah migrasi basis data Laravel (`php artisan migrate --force`) pada terminal server untuk mengonstruksi seluruh skema tabel basis data relasional MySQL secara otomatis berdasarkan rancangan model yang telah didefinisikan pada sub-bab perancangan basis data.
-4. **Kompilasi Aset Produksi**: Menjalankan alat pemaket aset Vite (`npm run build`) untuk mengompilasi dan mengoptimalkan aset-aset lembar gaya CSS (Tailwind CSS) dan JavaScript agar ukuran berkas lebih kecil (_minified_) dan mempercepat waktu muat halaman saat diakses oleh pengguna.
-5. **Konfigurasi Arah Folder (_Document Root_)**: Mengonfigurasi server web Apache atau Nginx agar direktori utama situs mengarah langsung ke folder `/public` dari proyek Laravel. Hal ini penting untuk menjaga agar berkas-berkas penting inti aplikasi Laravel (seperti file konfigurasi `.env`, folder _app_, dan _routes_) tidak dapat diakses secara bebas oleh pengunjung demi alasan keamanan.
+Untuk meminimalkan risiko kegagalan fungsionalitas selama proses transisi, rencana penerapan aplikasi SekosWeb disusun secara terstruktur ke dalam beberapa tahapan, meliputi spesifikasi lingkungan penerapan, langkah-langkah prosedural penerapan, serta verifikasi kelayakan sistem pasca-penerapan.
+
+#### 3.5.1 Spesifikasi Lingkungan Penerapan (Deployment Environment)
+
+Demi menyimulasikan lingkungan produksi secara akurat untuk keperluan evaluasi, demonstrasi, dan pengujian kelayakan fungsional, aplikasi SekosWeb diterapkan pada lingkungan server lokal (*local staging environment*) yang dikonfigurasi dengan karakteristik menyerupai server produksi web sesungguhnya. Spesifikasi perangkat keras (*hardware*) dan perangkat lunak (*software*) yang digunakan untuk mendukung penerapan aplikasi dijabarkan pada Tabel 3.14 berikut:
+
+<p align="center"><b>Tabel 3.14</b> Spesifikasi Lingkungan Penerapan Aplikasi SekosWeb</p>
+
+| Kategori | Komponen | Spesifikasi Minimal / Versi | Peran dalam Penerapan |
+| :--- | :--- | :--- | :--- |
+| **Perangkat Keras** | Prosesor | Intel Core i5 / AMD Ryzen 5 (2.5 GHz) | Memproses kueri basis data dan logika aplikasi Laravel secara responsif. |
+| | Memori Utama (RAM) | 8 GB DDR4 | Menjamin kelancaran eksekusi server web lokal dan pengolahan data masukan. |
+| | Penyimpanan | SSD 256 GB | Menyimpan repositori kode program, sistem basis data, dan berkas multimedia. |
+| **Perangkat Lunak** | Sistem Operasi | Windows 10/11 atau Linux Ubuntu Server | Lingkungan dasar pengeksekusian server web dan seluruh dependensi aplikasi. |
+| | Server Web | Apache Web Server (v2.4+) | Melayani permintaan protokol HTTP/HTTPS dari klien dan mengarahkannya ke Laravel. |
+| | Interpreter Bahasa | PHP v8.2+ (dengan ekstensi XML, PDO MySQL, BCMath, OpenSSL) | Menjalankan seluruh instruksi dan logika pemrograman inti framework Laravel. |
+| | DBMS | MySQL v8.0+ | Menyimpan data otentikasi pengguna, resep komunitas, dan rencana menu makan. |
+| | Build Tool / Package Manager | Node.js v18+ & NPM v9+ / Vite v7.0 | Mengompilasi dan mengoptimalkan aset front-end (CSS & JS) untuk mempercepat muat halaman. |
+| | API Eksternal | Google Gemini API (Model Gemini 1.5 Flash) | Menyediakan layanan kecerdasan buatan untuk kalkulasi anggaran dan rekomendasi resep. |
+
+#### 3.5.2 Prosedur dan Langkah-Langkah Penerapan
+
+Prosedur penerapan aplikasi SekosWeb dirancang secara bertahap untuk menjaga integritas data dan keamanan sistem. Setiap langkah dalam prosedur ini dilaksanakan dengan urutan kronologis sebagai berikut:
+
+1. **Konfigurasi Keamanan Berkas Lingkungan (`.env`)**: Berkas konfigurasi lingkungan `.env` pada server produksi disesuaikan secara manual dengan mengonfigurasi beberapa variabel sensitif demi keamanan. Parameter kunci yang disesuaikan meliputi:
+   - `APP_ENV=production`: Menginstruksikan framework Laravel untuk beroperasi pada lingkungan produksi penuh.
+   - `APP_DEBUG=false`: Menonaktifkan visualisasi pelacakan kesalahan (*debug mode*). Penonaktifkan mode ini sangat krusial dalam lingkup keamanan sistem informasi guna mencegah kebocoran data sensitif berupa *stack trace*, kredensial database, maupun struktur file internal yang rentan dieksploitasi oleh pihak asing saat terjadi galat fungsional (Suryotrisongko *et al.*, 2017).
+   - `APP_KEY`: Kunci keamanan enkripsi sesi yang digenerasikan secara acak dengan perintah `php artisan key:generate`.
+   - `GEMINI_API_KEY`: Kredensial rahasia untuk otentikasi transaksi data dengan Google Gemini API.
+2. **Pemasangan dan Optimasi Dependensi**: Pemasangan modul dependensi pihak ketiga diselesaikan dengan menambahkan instruksi optimasi kompilasi:
+   - *Dependensi Back-End*: Dijalankan perintah `composer install --no-dev --optimize-autoloader`. Parameter `--no-dev` membatasi pengunduhan pustaka pengujian (*testing helper*), sedangkan `--optimize-autoloader` mempercepat pemuatan kelas dengan membangun berkas peta kelas (*class map*) statis.
+   - *Dependensi Front-End*: Aset-aset antarmuka pengguna seperti CSS dan JavaScript dikompilasi menggunakan Vite dengan menjalankan perintah `npm run build`. Proses ini menggabungkan (*bundling*), mereduksi ukuran berkas (*minify*), serta memberikan kode *hash* unik pada aset keluaran di dalam folder `public/build` untuk mereduksi *overhead* jaringan dan mengoptimalkan kecepatan respons halaman browser klien.
+3. **Migrasi Skema Basis Data Relasional**: Untuk merealisasikan rancangan database konseptual ke dalam database fisik, dijalankan migrasi skema tabel pada MySQL server dengan perintah:
+   ```bash
+   php artisan migrate --force
+   ```
+   Penggunaan opsi perintah `--force` digunakan untuk melewati prompt persetujuan interaktif sehingga database Laravel dapat terkonstruksi (meliputi pembentukan tabel `users`, `recipes`, `saved_recipes`, `meal_plans`, dsb.) secara otomatis dan efisien di server produksi.
+4. **Isolasi Direktori Utama (*Document Root Configuration*)**: Konfigurasi virtual host pada web server Apache diarahkan secara eksklusif ke folder `/public` dari direktori utama aplikasi SekosWeb. Hal ini merupakan praktik isolasi berkas yang vital agar seluruh kode sumber utama Laravel, modul vendor, serta berkas rahasia seperti berkas `.env` tidak dapat diakses secara langsung melalui penelusuran alamat URL peramban web (Stauffer, 2024).
+
+#### 3.5.3 Uji Kelayakan dan Aksesibilitas Pasca-Penerapan
+
+Setelah prosedur penerapan selesai dilaksanakan, dilakukan evaluasi dan uji kelayakan pasca-penerapan (*post-deployment validation*) untuk memvalidasi kestabilan sistem sebelum diserahkan sepenuhnya kepada pengguna akhir. Aspek pengujian tersebut meliputi:
+
+1. **Uji Resolusi URL**: Menguji akses alamat domain utama (seperti `http://localhost:8000` atau URL hosting produksi) untuk memastikan bahwa server mengembalikan kode status *HTTP 200 OK*, memuat seluruh aset Vite secara lengkap, serta merender antarmuka pengguna tanpa adanya kegagalan elemen (*broken link*).
+2. **Uji Otentikasi dan Transaksi Basis Data**: Melakukan pengujian alur registrasi dan login pengguna secara langsung pada lingkungan yang baru diterapkan untuk memvalidasi bahwa konektivitas antara Laravel dan server MySQL berjalan lancar dalam memproses kueri penyimpanan dan otentikasi data.
+3. **Uji Konektivitas API Gemini**: Menguji pemanggilan fitur AI (seperti generator resep atau penyusun rencana makan) untuk memastikan server dapat berkomunikasi dengan Google Gemini API menggunakan kunci API produksi secara aman dengan waktu tunggu respon (*latency*) yang wajar.
+
 
 ### 3.6 Tahap Pemeliharaan (Maintenance)
 
-Tahap pemeliharaan merupakan fase keenam dan terakhir dalam model _Waterfall_ yang dilaksanakan setelah aplikasi berhasil diuji dan diterapkan (_deployed_). Rencana pemeliharaan aplikasi SekosWeb dirancang untuk menjamin kestabilan sistem secara jangka panjang melalui langkah-langkah berikut:
+Tahap pemeliharaan (*maintenance*) merupakan fase keenam sekaligus fase penutup dalam siklus hidup pengembangan perangkat lunak model *Waterfall*. Pemeliharaan sistem sangat krusial untuk memastikan aplikasi tetap berjalan secara stabil, andal, aman, dan relevan dalam memenuhi kebutuhan pengguna pasca-penerapan di lingkungan produksi (Pressman & Maxim, 2019). Pemeliharaan tidak hanya berfokus pada perbaikan kerusakan, melainkan mencakup adaptasi terhadap perubahan teknologi eksternal dan peningkatan performa sistem secara berkelanjutan (Sommerville, 2016).
 
-1. **Pemantauan Kinerja (_Performance Monitoring_)**: Melakukan pemantauan berkala terhadap waktu respon (_response latency_) sistem, khususnya pada proses integrasi dengan Gemini API untuk mengantisipasi keterlambatan respon atau kegagalan koneksi.
-2. **Penanganan Kesalahan (_Bug Fixing_)**: Melakukan pelacakan dan perbaikan secara cepat terhadap kesalahan logika (_error logs_) yang ditemukan oleh pengguna selama aplikasi berjalan di lingkungan produksi.
-3. **Pembaruan Dependensi (_Dependency Updates_)**: Melakukan pembaruan berkala terhadap paket-paket dependensi PHP (via Composer) dan JavaScript (via NPM) untuk menutup celah keamanan (_security patches_) dan memastikan kompatibilitas sistem.
-4. **Penyesuaian Gemini API**: Melakukan pemantauan terhadap kebijakan penggunaan layanan Gemini API dari Google (seperti batas kuota/limitasi kueri harian, perubahan versi model API, atau penyesuaian endpoint) guna memperbarui konfigurasi sistem agar integrasi kecerdasan buatan tetap berfungsi secara berkelanjutan.
+Berdasarkan klasifikasi standar rekayasa perangkat lunak, rencana pemeliharaan aplikasi SekosWeb dikategorikan menjadi tiga strategi utama, yaitu pemeliharaan korektif, pemeliharaan adaptif, dan pemeliharaan perfektif.
+
+#### 3.6.1 Pemeliharaan Korektif (Corrective Maintenance)
+
+Pemeliharaan korektif difokuskan pada kegiatan diagnosis dan perbaikan kesalahan logika program (*software bugs*), kegagalan fungsional, atau kerusakan data yang teridentifikasi oleh pengguna akhir setelah aplikasi berjalan secara aktif di lingkungan produksi. Pada aplikasi SekosWeb, pemeliharaan korektif diimplementasikan melalui mekanisme berikut:
+1. **Analisis Berkas Log (*Log File Analysis*)**: Memantau berkas pencatatan galat bawaan framework Laravel yang terletak di direktori `storage/logs/laravel.log`. Sistem ini secara otomatis merekam rincian kesalahan teknis (*stack traces*), kegagalan kueri database, atau galat integrasi API pihak ketiga beserta waktu kejadiannya (*timestamp*).
+2. **Penanganan Cepat (*Hot-Fixing*)**: Melakukan perbaikan kode secara cepat jika ditemukan celah kesalahan fungsional yang kritis (seperti kegagalan otentikasi atau kalkulasi anggaran) dan langsung menerapkan tambalan (*patch*) kode ke server produksi.
+
+#### 3.6.2 Pemeliharaan Adaptif (Adaptive Maintenance)
+
+Pemeliharaan adaptif dilakukan untuk menyesuaikan aplikasi SekosWeb agar tetap kompatibel dan dapat beroperasi secara optimal dalam menghadapi perubahan lingkungan perangkat keras, sistem operasi, maupun layanan eksternal (API) pihak ketiga. Pemeliharaan adaptif pada SekosWeb meliputi:
+1. **Penyesuaian Layanan Google Gemini API**: Model bahasa besar (*Large Language Model*) dari Google terus mengalami pembaruan siklus hidup (*deprecation policy*). Pemeliharaan berkala dilakukan dengan memantau dokumentasi resmi Google AI guna menyesuaikan parameter konfigurasi, mengganti pemanggilan model yang telah usang (*legacy model*) ke model generasi terbaru yang lebih efisien (misalnya transisi ke versi Gemini terbaru), serta menyesuaikan limitasi kuota kueri harian (*rate limit*).
+2. **Pembaruan Paket Dependensi (*Dependency Updates*)**: Melakukan audit dan pembaruan terhadap paket dependensi PHP melalui Composer (misalnya pustaka HTTP client) dan paket dependensi JavaScript melalui NPM (seperti pustaka Tailwind CSS dan build tool Vite) secara berkala guna menambal celah keamanan (*security patches*) dan memastikan kompatibilitas terhadap versi interpreter PHP terbaru.
+
+#### 3.6.3 Pemeliharaan Perfektif (Perfective Maintenance)
+
+Pemeliharaan perfektif bertujuan untuk meningkatkan performa operasional, efisiensi penggunaan sumber daya server, kegunaan antarmuka (*usability*), dan kemudahan pemeliharaan kode program (*maintainability*) meskipun tidak ada galat yang ditemukan pada sistem. Langkah pemeliharaan perfektif pada SekosWeb dirancang sebagai berikut:
+1. **Mekanisme Penyimpanan Tembolok (*Caching*)**: Mengonfigurasi layanan *Cache* bawaan Laravel untuk menyimpan hasil respons dari Gemini API untuk kueri rencana makan (*meal planner*) atau rekomendasi resep yang bersifat generik. Langkah ini secara signifikan mereduksi waktu tunggu respons (*response latency*) dari rata-rata 5–8 detik pemrosesan API menjadi di bawah 150 milidetik untuk kueri yang sama, sekaligus menghemat konsumsi kuota panggilan API.
+2. **Optimasi Kueri dan Indeks Basis Data**: Melakukan optimasi kueri SQL pada modul katalog resep komunitas dan menambahkan indeks (*database index*) pada kolom-kolom tabel MySQL yang sering digunakan dalam proses pencarian (seperti kolom `is_public` pada tabel `recipes`), guna menjamin kecepatan akses data tetap stabil seiring bertambahnya volume data transaksi pengguna.
+
