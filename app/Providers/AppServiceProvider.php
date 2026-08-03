@@ -21,7 +21,7 @@ class AppServiceProvider extends ServiceProvider
     {
         \Illuminate\Support\Facades\RateLimiter::for('ai-generator', function (\Illuminate\Http\Request $request) {
             return \Illuminate\Cache\RateLimiting\Limit::perHour(10)
-                ->by($request->user()?->id ?: $request->ip())
+                ->by($request->user()?->user_id ?: $request->ip())
                 ->response(function () {
                     return back()->with('error', 'Batas maksimal pembuatan resep AI adalah 10 kali per jam untuk menghindari penimbunan database.');
                 });
@@ -29,7 +29,7 @@ class AppServiceProvider extends ServiceProvider
 
         \Illuminate\Support\Facades\RateLimiter::for('ai-planner', function (\Illuminate\Http\Request $request) {
             return \Illuminate\Cache\RateLimiting\Limit::perHour(10)
-                ->by($request->user()?->id ?: $request->ip())
+                ->by($request->user()?->user_id ?: $request->ip())
                 ->response(function () {
                     return back()->with('error', 'Batas maksimal penyusunan jadwal makan AI adalah 10 kali per jam untuk menghindari penimbunan database.');
                 });

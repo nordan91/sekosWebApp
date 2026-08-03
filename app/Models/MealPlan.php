@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class MealPlan extends Model
 {
+    protected $primaryKey = 'meal_plan_id';
+
     protected $fillable = [
         'user_id',
         'weekly_budget',
@@ -30,6 +32,6 @@ class MealPlan extends Model
      */
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id', 'user_id');
     }
 }

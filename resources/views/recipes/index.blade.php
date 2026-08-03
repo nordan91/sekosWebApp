@@ -3,7 +3,7 @@
 @section('content')
 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 animate-fade-in-up gap-4">
     <div>
-        <h1 class="text-3xl font-extrabold font-title" style="color:var(--text-primary)">Jelajahi Resep Anak Kos</h1>
+        <h1 class="text-3xl font-extrabold font-title" style="color:var(--text-primary)">Jelajahi Resep Komunitas</h1>
         <p class="mt-1.5 text-sm" style="color:var(--text-secondary)">Temukan inspirasi masakan murah, lezat, dan ramah kantong.</p>
     </div>
     <div class="flex-shrink-0">

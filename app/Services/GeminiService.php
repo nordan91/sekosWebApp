@@ -26,12 +26,12 @@ class GeminiService
         $ingredientsList = implode(', ', $ingredients);
         $prefText = $preferences ? "Preferensi tambahan pengguna: {$preferences}." : "";
 
-        $prompt = "Kamu adalah koki profesional khusus mahasiswa anak kos Indonesia. " .
+        $prompt = "Kamu adalah koki profesional khusus masyarakat umum di Indonesia. " .
             "Tugas kamu adalah membuat satu resep masakan yang kreatif, hemat, dan praktis berdasarkan bahan-bahan sisa dan alat masak yang disediakan. " .
             "Bahan yang tersedia: {$ingredientsList}. " .
             "Alat masak yang tersedia: {$cookingTool}. " .
             $prefText . " " .
-            "Tulis langkah-langkah memasak dengan bahasa yang santai, mudah dimengerti anak kos, dan berikan tips trik agar hemat. " .
+            "Tulis langkah-langkah memasak dengan bahasa yang praktis, mudah dimengerti masyarakat umum, dan berikan tips trik agar hemat. " .
             "Kalkulasi estimasi biaya total untuk membeli porsi bahan tersebut di pasar tradisional Indonesia dalam satuan Rupiah (misal 15000), menggunakan referensi harga bahan makanan terbaru tahun 2026 pasca-inflasi di Indonesia. " .
             "Berikan juga informasi perkiraan gizi dasar secara ringkas. " .
             "Respon harus dikembalikan dalam format JSON bersih dengan struktur berikut: " .
@@ -51,7 +51,28 @@ class GeminiService
             "  }" .
             "}";
 
-        return $this->callGemini($prompt);
+        $recipeData = $this->callGemini($prompt);
+        if (!$recipeData) {
+            return null;
+        }
+
+        // Post-processing to normalize nutritional_info
+        if (isset($recipeData['nutritional_info'])) {
+            $info = $recipeData['nutritional_info'];
+            // If it is wrapped in an array, unwrap it
+            if (is_array($info) && isset($info[0]) && is_array($info[0])) {
+                $info = $info[0];
+            }
+            // Ensure standard keys exist
+            $recipeData['nutritional_info'] = [
+                'calories' => $info['calories'] ?? $info['Energi'] ?? $info['energi'] ?? $info['Calories'] ?? null,
+                'protein' => $info['protein'] ?? $info['Protein'] ?? null,
+                'carbs' => $info['carbs'] ?? $info['Karbohidrat'] ?? $info['karbohidrat'] ?? $info['karbo'] ?? $info['Carbs'] ?? null,
+                'fat' => $info['fat'] ?? $info['Lemak'] ?? $info['lemak'] ?? $info['Fat'] ?? null,
+            ];
+        }
+
+        return $recipeData;
     }
 
     /**
@@ -59,7 +80,7 @@ class GeminiService
      */
     public function generateMealPlan(int $budget, int $days = 5): ?array
     {
-        $prompt = "Kamu adalah ahli gizi, koki hemat, dan perencana keuangan khusus anak kos di Indonesia. " .
+        $prompt = "Kamu adalah ahli gizi, koki hemat, dan perencana keuangan untuk masyarakat umum di Indonesia. " .
             "Tugas utama kamu adalah merancang menu makanan sehat dan daftar belanja untuk {$days} hari ke depan dengan total anggaran maksimal Rp {$budget}. " .
             "ATURAN SANGAT PENTING: Total biaya belanja (jumlah seluruh `estimated_price` di dalam `shopping_list`) HARUS KURANG DARI atau SAMA DENGAN anggaran maksimal yaitu Rp {$budget}. Jangan pernah melebihi budget! " .
             "HARGA BAHAN 2026: Gunakan standar harga pasar tradisional Indonesia terbaru untuk tahun 2026 pasca-inflasi/pelemahan Rupiah (misal: telur ayam berkisar Rp 29.000 - Rp 35.000 per kg atau Rp 2.000 - Rp 2.500 per butir, beras premium Rp 15.000 - Rp 18.000 per kg, tempe papan sedang Rp 5.000 - Rp 8.000, minyak goreng Rp 18.000 - Rp 22.000 per liter, bawang merah/putih Rp 35.000 - Rp 45.000 per kg, cabai rawit Rp 50.000 - Rp 80.000 per kg, mie instan Rp 3.500 - Rp 4.500 per bungkus). Jangan menggunakan harga usang tahun-tahun sebelumnya! " .
@@ -106,37 +127,66 @@ class GeminiService
     }
 
     /**
-     * Send request to Gemini API (or OpenRouter if configured) and parse the response.
+     * Send request to Gemini API (or OpenRouter if configured) and parse the response with fallback.
      */
     protected function callGemini(string $prompt): ?array
     {
+        // Try Native Gemini first if Key is set
+        if ($this->apiKey) {
+            Log::info('GeminiService: Attempting to call Native Gemini API...');
+            $result = $this->callNativeGemini($prompt);
+            if ($result) {
+                return $result;
+            }
+            Log::warning('GeminiService: Native Gemini API failed or returned error. Checking fallback...');
+        }
+
+        // Try OpenRouter fallback if API Key is configured
         if (env('OPENROUTER_API_KEY')) {
-            return $this->callOpenRouter($prompt);
+            Log::info('GeminiService: Attempting to call OpenRouter API as fallback...');
+            $result = $this->callOpenRouter($prompt);
+            if ($result) {
+                return $result;
+            }
+            Log::error('GeminiService: OpenRouter API fallback failed.');
         }
 
-        if (!$this->apiKey) {
-            Log::error('Gemini API Key is not set.');
-            return null;
-        }
+        Log::error('GeminiService: No API services succeeded or were configured.');
+        return null;
+    }
 
+    /**
+     * Call native Google Gemini API directly.
+     */
+    protected function callNativeGemini(string $prompt): ?array
+    {
         try {
-            $response = Http::withHeaders([
-                'Content-Type' => 'application/json',
-            ])->post($this->baseUrl . '?key=' . $this->apiKey, [
-                'contents' => [
-                    [
-                        'parts' => [
-                            ['text' => $prompt]
-                        ]
+            $response = Http::connectTimeout(10)
+                ->timeout(90)
+                ->withOptions([
+                    'curl' => [
+                        CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+                        CURLOPT_NOSIGNAL => 1,
+                        CURLOPT_DNS_CACHE_TIMEOUT => 600,
                     ]
-                ],
-                'generationConfig' => [
-                    'responseMimeType' => 'application/json'
-                ]
-            ]);
+                ])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])->post($this->baseUrl . '?key=' . $this->apiKey, [
+                    'contents' => [
+                        [
+                            'parts' => [
+                                ['text' => $prompt]
+                            ]
+                        ]
+                    ],
+                    'generationConfig' => [
+                        'responseMimeType' => 'application/json'
+                    ]
+                ]);
 
             if ($response->failed()) {
-                Log::error('Gemini API Error: ' . $response->body());
+                Log::error('Gemini API Error: ' . $response->status() . ' - ' . $response->body());
                 return null;
             }
 
@@ -148,11 +198,14 @@ class GeminiService
                 return null;
             }
 
-            // Clean markdown blocks if Gemini accidentally returned them
-            $text = preg_replace('/^```json\s*/i', '', $text);
-            $text = preg_replace('/```$/', '', $text);
+            // Extract only the JSON portion from the response to strip any garbage text
+            $firstBrace = strpos($text, '{');
+            $lastBrace = strrpos($text, '}');
+            if ($firstBrace !== false && $lastBrace !== false && $lastBrace > $firstBrace) {
+                $text = substr($text, $firstBrace, $lastBrace - $firstBrace + 1);
+            }
             $text = trim($text);
-
+            
             $data = json_decode($text, true);
 
             if (json_last_error() !== JSON_ERROR_NONE) {
@@ -177,19 +230,28 @@ class GeminiService
         $model = env('OPENROUTER_MODEL', 'google/gemini-2.5-flash');
 
         try {
-            $response = Http::timeout(60)->withHeaders([
-                'Authorization' => 'Bearer ' . $openRouterKey,
-                'Content-Type' => 'application/json',
-                'HTTP-Referer' => 'http://localhost:8000',
-                'X-Title' => 'SekosWeb',
-            ])->post('https://openrouter.ai/api/v1/chat/completions', [
-                'model' => $model,
-                'messages' => [
-                    ['role' => 'user', 'content' => $prompt]
-                ],
-                'response_format' => ['type' => 'json_object'],
-                'max_tokens' => 3000
-            ]);
+            $response = Http::connectTimeout(10)
+                ->timeout(60)
+                ->withOptions([
+                    'curl' => [
+                        CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+                        CURLOPT_NOSIGNAL => 1,
+                        CURLOPT_DNS_CACHE_TIMEOUT => 600,
+                    ]
+                ])
+                ->withHeaders([
+                    'Authorization' => 'Bearer ' . $openRouterKey,
+                    'Content-Type' => 'application/json',
+                    'HTTP-Referer' => 'http://localhost:8000',
+                    'X-Title' => 'SekosWeb',
+                ])->post('https://openrouter.ai/api/v1/chat/completions', [
+                    'model' => $model,
+                    'messages' => [
+                        ['role' => 'user', 'content' => $prompt]
+                    ],
+                    'response_format' => ['type' => 'json_object'],
+                    'max_tokens' => 3000
+                ]);
 
             if ($response->failed()) {
                 Log::error('OpenRouter API Error: ' . $response->body());
@@ -204,9 +266,12 @@ class GeminiService
                 return null;
             }
 
-            // Clean markdown blocks if returned
-            $text = preg_replace('/^```json\s*/i', '', $text);
-            $text = preg_replace('/```$/', '', $text);
+            // Extract only the JSON portion from the response to strip any garbage text
+            $firstBrace = strpos($text, '{');
+            $lastBrace = strrpos($text, '}');
+            if ($firstBrace !== false && $lastBrace !== false && $lastBrace > $firstBrace) {
+                $text = substr($text, $firstBrace, $lastBrace - $firstBrace + 1);
+            }
             $text = trim($text);
 
             $data = json_decode($text, true);

@@ -2,11 +2,11 @@
 
 ## METODE PENELITIAN
 
-Penelitian ini bertujuan untuk merancang dan mengembangkan aplikasi _meal planner_ dan generator resep makanan berbasis web bagi mahasiswa indekos (_SekosWeb_). Untuk mencapai tujuan tersebut, penelitian ini menggunakan pendekatan desain dan pengembangan (_design and development_) yang menggabungkan _Software Development Life Cycle_ (SDLC) dengan model _Waterfall_.
+Penelitian ini bertujuan untuk merancang dan mengembangkan aplikasi _meal planner_ dan generator resep makanan berbasis web bagi masyarakat umum (_SekosWeb_). Untuk mencapai tujuan tersebut, penelitian ini menggunakan pendekatan desain dan pengembangan (_design and development_) yang menggabungkan _Software Development Life Cycle_ (SDLC) dengan model _Waterfall_.
 
 Pendekatan SDLC (_Software Development Life Cycle_) digunakan karena fokus utama penelitian ini adalah pengembangan perangkat lunak yang terstruktur, sistematis, dan terdokumentasi dengan baik, mulai dari tahap analisis kebutuhan hingga tahap implementasi dan pemeliharaan. Model _Waterfall_ dipilih karena memberikan tahapan pengembangan yang berurutan (_sequential_) dan linier, dimulai dari analisis kebutuhan (_requirements analysis_), perancangan sistem (_system design_), penulisan kode program (_coding_ / implementasi), pengujian sistem (_testing_), hingga pemeliharaan aplikasi (_maintenance_). Model ini dinilai sangat tepat karena memungkinkan pengembangan fitur-fitur kompleks pada aplikasi _SekosWeb_, seperti integrasi dengan Gemini API untuk penyesuaian resep masakan dan perhitungan batas anggaran (_budget constraint_), dapat direncanakan secara matang dan bertahap tanpa ada fase krusial yang terlewatkan.
 
-Secara operasional, pelaksanaan model _Waterfall_ dalam penelitian ini diawali dengan tahap analisis kebutuhan untuk memetakan kendala pangan dan anggaran mahasiswa indekos. Langkah tersebut dilanjutkan dengan tahap perancangan sistem menggunakan pemodelan diagram UML (_Use Case_, _Activity_, _Sequence_, dan _Class Diagram_) serta desain antarmuka pengguna (_user interface_). Pada tahap implementasi, kode program mulai ditulis menggunakan _framework_ Laravel, basis data MySQL, Tailwind CSS, dan integrasi dengan Gemini API. Terakhir, dilakukan pengujian fungsionalitas menggunakan metode _Black Box Testing_ sebelum aplikasi diterapkan, diikuti dengan tahap pemeliharaan untuk memperbarui kinerja sistem secara berkelanjutan.
+Secara operasional, pelaksanaan model _Waterfall_ dalam penelitian ini diawali dengan tahap analisis kebutuhan untuk memetakan kendala pangan dan anggaran pengguna. Langkah tersebut dilanjutkan dengan tahap perancangan sistem menggunakan pemodelan diagram UML (_Use Case_, _Activity_, _Sequence_, dan _Class Diagram_) serta desain antarmuka pengguna (_user interface_). Pada tahap implementasi, kode program mulai ditulis menggunakan _framework_ Laravel, basis data MySQL, Tailwind CSS, dan integrasi dengan Gemini API. Terakhir, dilakukan pengujian fungsionalitas menggunakan metode _Black Box Testing_ sebelum aplikasi diterapkan, diikuti dengan tahap pemeliharaan untuk memperbarui kinerja sistem secara berkelanjutan.
 
 Alur tahapan penelitian dengan model _Waterfall_ yang akan dilaksanakan disajikan pada Gambar 3.1 berikut:
 
@@ -47,11 +47,11 @@ flowchart TD
   <b>Gambar 3.1</b> Diagram Metode <i>Waterfall</i>
 </p>
 
-Dalam penelitian ini, tahap-tahap pengembangan perangkat lunak mengikuti urutan sekuensial yang ketat, di mana setiap fase harus diselesaikan secara menyeluruh sebelum melanjutkan ke fase berikutnya. Proses ini akan memastikan bahwa aplikasi _SekosWeb_ yang dikembangkan benar-benar sesuai dengan spesifikasi kebutuhan mahasiswa indekos dalam mengelola anggaran pangan dan dapat berfungsi secara stabil, andal, serta bebas dari kesalahan fungsionalitas utama.
+Dalam penelitian ini, tahap-tahap pengembangan perangkat lunak mengikuti urutan sekuensial yang ketat, di mana setiap fase harus diselesaikan secara menyeluruh sebelum melanjutkan ke fase berikutnya. Proses ini akan memastikan bahwa aplikasi _SekosWeb_ yang dikembangkan benar-benar sesuai dengan spesifikasi kebutuhan masyarakat umum dalam mengelola anggaran pangan dan dapat berfungsi secara stabil, andal, serta bebas dari kesalahan fungsionalitas utama.
 
 ### 3.1 Analisis Kebutuhan (Requirements Analysis)
 
-Tahap analisis kebutuhan merupakan langkah awal dalam metode _Waterfall_ yang bertujuan untuk mengidentifikasi, mengumpulkan, dan menganalisis seluruh kebutuhan pengguna serta sistem yang akan dibangun. Data analisis kebutuhan diperoleh melalui metode observasi perilaku konsumsi mahasiswa indekos di sekitar wilayah kampus dan tinjauan literatur terkait. Kebutuhan tersebut diklasifikasikan menjadi kebutuhan fungsional (apa saja yang harus dilakukan oleh sistem) dan kebutuhan non-fungsional (batasan operasional sistem).
+Tahap analisis kebutuhan merupakan langkah awal dalam metode _Waterfall_ yang bertujuan untuk mengidentifikasi, mengumpulkan, dan menganalisis seluruh kebutuhan pengguna serta sistem yang akan dibangun. Data analisis kebutuhan diperoleh melalui metode observasi perilaku konsumsi masyarakat umum di sekitar wilayah kampus dan tinjauan literatur terkait. Kebutuhan tersebut diklasifikasikan menjadi kebutuhan fungsional (apa saja yang harus dilakukan oleh sistem) dan kebutuhan non-fungsional (batasan operasional sistem).
 
 #### 3.1.1 Analisis Kebutuhan Pengguna (User Requirements)
 
@@ -61,8 +61,8 @@ Berdasarkan arsitektur dan hak akses sistem, pengguna aplikasi SekosWeb dibagi m
     - Merupakan pengguna yang belum melakukan registrasi atau belum masuk (_login_) ke dalam sistem.
     - Kebutuhan: Dapat mengakses halaman utama (_welcome page_) serta dapat membaca detail resep-resep masakan publik yang dibagikan oleh komunitas.
 
-2. **Mahasiswa Indekos Terotentikasi (Authenticated User)**
-    - Merupakan pengguna (mahasiswa indekos) yang telah melakukan registrasi dan masuk (_login_) ke dalam sistem.
+2. **Pengguna Terotentikasi (Authenticated User)**
+    - Merupakan pengguna (masyarakat umum) yang telah melakukan registrasi dan masuk (_login_) ke dalam sistem.
     - Kebutuhan:
         - Memerlukan sistem untuk menyusun rencana makan mingguan secara otomatis berbasis batas anggaran finansial (_budget constraint_).
         - Memerlukan fitur untuk menghasilkan rekomendasi resep masakan kreatif secara instan berdasarkan ketersediaan bahan sisa (_leftover ingredients_) dan jenis peralatan memasak yang terbatas (misalnya hanya menggunakan _rice cooker_ atau kompor portable).
@@ -77,7 +77,7 @@ Kebutuhan fungsional mendefinisikan fungsionalitas dan fitur spesifik yang harus
 
 | ID        | Nama Fitur / Kebutuhan Fungsional        | Deskripsi Kebutuhan                                                                                                                                                                                               |
 | :-------- | :--------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **FR-01** | Otentikasi Pengguna                      | Sistem harus menyediakan fungsi registrasi, login, logout, dan _reset password_ bagi mahasiswa indekos.                                                                                                           |
+| **FR-01** | Otentikasi Pengguna                      | Sistem harus menyediakan fungsi registrasi, login, logout, dan _reset password_ bagi pengguna.                                                                                                           |
 | **FR-02** | Generator Rencana Makan (_Meal Planner_) | Sistem harus mampu menerima input anggaran mingguan dari pengguna dan menghasilkan daftar menu makan pagi, siang, dan malam selama 7 hari yang hemat dan bergizi dengan memanfaatkan Gemini API.                  |
 | **FR-03** | Generator Resep Pintar                   | Sistem harus mampu merekomendasikan resep masakan instan berdasarkan pilihan bahan makanan sisa, tingkat kesulitan, dan ketersediaan alat masak (misal: _rice cooker_, wajan, atau panci) menggunakan Gemini API. |
 | **FR-04** | Berbagi Resep (_Community Recipes_)      | Sistem harus memfasilitasi pengguna untuk menulis, mengedit, mempublikasikan, dan menghapus resep masakan kustom mereka ke halaman komunitas.                                                                     |
@@ -90,7 +90,7 @@ Kebutuhan non-fungsional menjelaskan atribut kualitas, batasan, dan persyaratan 
 
 1. **Usability (Kemudahan Penggunaan)**
     - Antarmuka pengguna (_user interface_) aplikasi SekosWeb harus dirancang dengan pendekatan responsif menggunakan Tailwind CSS agar nyaman diakses baik melalui perangkat mobile maupun desktop/laptop.
-    - Alur navigasi aplikasi harus intuitif sehingga mahasiswa dapat menyusun rencana makan atau mencari resep dalam waktu singkat (kurang dari 3 langkah navigasi utama).
+    - Alur navigasi aplikasi harus intuitif sehingga pengguna dapat menyusun rencana makan atau mencari resep dalam waktu singkat (kurang dari 3 langkah navigasi utama).
 
 2. **Performance (Kinerja)**
     - Proses pembuatan resep menggunakan Gemini API harus dilengkapi dengan penanganan respon yang optimal (seperti indikator _loading_ atau _caching_) untuk meminimalkan dampak waktu tunggu (_response latency_).
@@ -175,13 +175,13 @@ Guest --> UC4
 Berdasarkan Gambar 3.2, terdapat 4 (empat) _use case_ yang dapat diakses oleh aktor Pengunjung (_Guest_) sebelum masuk ke dalam sistem. Penjelasan fungsional dari masing-masing _use case_ tersebut adalah sebagai berikut:
 
 1. **Registrasi Akun (UC1)**: Fungsionalitas yang memungkinkan pengunjung untuk mendaftarkan akun baru ke dalam sistem dengan mengisikan nama, email, dan kata sandi.
-2. **Login (UC2)**: Fungsionalitas yang memungkinkan pengunjung masuk ke dalam sistem menggunakan akun terdaftar untuk memperoleh hak akses sebagai Mahasiswa Indekos.
+2. **Login (UC2)**: Fungsionalitas yang memungkinkan pengunjung masuk ke dalam sistem menggunakan akun terdaftar untuk memperoleh hak akses sebagai Pengguna.
 3. **Lihat Halaman Utama (UC3)**: Fungsionalitas yang memungkinkan pengunjung mengakses halaman utama (_welcome page_) aplikasi SekosWeb yang berisi pengenalan fitur.
 4. **Lihat Detail Resep Publik (UC4)**: Fungsionalitas yang memungkinkan pengunjung untuk membaca resep masakan secara terperinci (bahan, langkah, estimasi biaya) yang telah dibagikan secara terbuka oleh komunitas.
 
-**b. Use Case Diagram — Mahasiswa Indekos (Authenticated User)**
+**b. Use Case Diagram — Pengguna (Authenticated User)**
 
-_Use Case Diagram_ untuk Mahasiswa Indekos menggambarkan seluruh hak akses penuh setelah melakukan otentikasi ke dalam sistem, termasuk berinteraksi dengan API eksternal (_Gemini API_).
+_Use Case Diagram_ untuk Pengguna menggambarkan seluruh hak akses penuh setelah melakukan otentikasi ke dalam sistem, termasuk berinteraksi dengan API eksternal (_Gemini API_).
 
 ```plantuml
 @startuml
@@ -201,11 +201,11 @@ skinparam component {
     FontColor #ffffff
 }
 
-actor "<<User>>\nMahasiswa Indekos\n(Authenticated User)" as User
+actor "<<User>>\nPengguna\n(Authenticated User)" as User
 
 component "Layanan AI Generatif\n(Gemini API)" as AI
 
-rectangle "Sistem SekosWeb (Sisi Mahasiswa Indekos)" {
+rectangle "Sistem SekosWeb (Sisi Pengguna)" {
     usecase "Logout" as UC1
     usecase "Reset Password" as UC2
     usecase "Susun Rencana\nMakan Mingguan" as UC3
@@ -237,24 +237,24 @@ UC4 --> AI : Generate Recipe
 ```
 
 <p align="center">
-  <b>Gambar 3.3</b> <i>Use Case Diagram</i> — Mahasiswa Indekos (Authenticated User)
+  <b>Gambar 3.3</b> <i>Use Case Diagram</i> — Pengguna (Authenticated User)
 </p>
 
-Berdasarkan Gambar 3.3, setelah masuk ke dalam sistem, aktor Mahasiswa Indekos memiliki akses ke 11 (sebelas) _use case_ utama. Penjelasan fungsional dari masing-masing _use case_ tersebut adalah sebagai berikut:
+Berdasarkan Gambar 3.3, setelah masuk ke dalam sistem, aktor Pengguna memiliki akses ke 11 (sebelas) _use case_ utama. Penjelasan fungsional dari masing-masing _use case_ tersebut adalah sebagai berikut:
 
 1. **Logout (UC1)**: Fungsionalitas untuk keluar dari akun pengguna dan menutup sesi aktif demi keamanan akun.
 2. **Reset Password (UC2)**: Fungsionalitas untuk melakukan perubahan kata sandi lama atau memulihkan akses akun apabila pengguna lupa kata sandi.
 3. **Susun Rencana Makan Mingguan (UC3)**: Fungsionalitas untuk menginputkan besaran batas anggaran mingguan (_weekly budget_), yang selanjutnya sistem akan mengirimkan permintaan ke Gemini API untuk menghasilkan rekomendasi rencana makan selama 7 hari (pagi, siang, dan malam).
-4. **Generate Resep Dari Bahan Sisa (UC4)**: Fungsionalitas untuk memilih bahan makanan sisa yang tersedia di indekos dan alat masak yang dimiliki untuk meminta Gemini API merekomendasikan resep masakan kreatif yang sesuai.
+4. **Generate Resep Dari Bahan Sisa (UC4)**: Fungsionalitas untuk memilih bahan makanan sisa yang tersedia di dapur dan alat masak yang dimiliki untuk meminta Gemini API merekomendasikan resep masakan kreatif yang sesuai.
 5. **Preview dan Simpan Resep AI (UC5)**: Fungsionalitas untuk meninjau detail resep masakan hasil keluaran Gemini API dan memberikan pilihan untuk menyimpannya ke dalam basis data sistem.
 6. **Buat Resep Kustom (UC6)**: Fungsionalitas untuk menulis dan mempublikasikan resep masakan kreasi pengguna sendiri agar dapat dibaca oleh komunitas pengguna lainnya.
 7. **Edit Resep Kustom (UC7)**: Fungsionalitas untuk mengubah isi data resep masakan kustom yang pernah dibuat dan dipublikasikan sebelumnya.
 8. **Hapus Resep Kustom (UC8)**: Fungsionalitas untuk menghapus resep masakan kustom dari daftar resep buatan pribadi.
-9. **Lihat Katalog Resep Komunitas (UC9)**: Fungsionalitas untuk menjelajahi dan mencari resep-resep masakan yang dibagikan secara terbuka oleh sesama mahasiswa indekos.
+9. **Lihat Katalog Resep Komunitas (UC9)**: Fungsionalitas untuk menjelajahi dan mencari resep-resep masakan yang dibagikan secara terbuka oleh sesama pengguna.
 10. **Simpan Resep ke Favorit (UC10)**: Fungsionalitas untuk menandai resep masakan (baik resep AI maupun resep komunitas) ke dalam daftar favorit (_bookmark_) untuk diakses kembali dengan cepat.
 11. **Hapus Resep Dari Favorit (UC11)**: Fungsionalitas untuk membatalkan tanda favorit dan mengeluarkan resep dari daftar bookmark pribadi.
 
-Berdasarkan Gambar 3.2, aktor **Pengunjung (Guest)** memiliki akses terbatas hanya untuk melihat halaman utama, membaca detail resep publik, serta melakukan registrasi dan login. Setelah melakukan otentikasi dan masuk ke sistem seperti ditunjukkan pada Gambar 3.3, pengguna menjadi **Mahasiswa Indekos (Authenticated User)** dan mendapatkan akses penuh ke seluruh fitur inti aplikasi, termasuk mengelola resep kustom, memfavoritkan resep, serta menyusun rencana makan dan resep pintar berbasis kecerdasan buatan melalui integrasi dengan **Gemini API**.
+Berdasarkan Gambar 3.2, aktor **Pengunjung (Guest)** memiliki akses terbatas hanya untuk melihat halaman utama, membaca detail resep publik, serta melakukan registrasi dan login. Setelah melakukan otentikasi dan masuk ke sistem seperti ditunjukkan pada Gambar 3.3, pengguna menjadi **Pengguna (Authenticated User)** dan mendapatkan akses penuh ke seluruh fitur inti aplikasi, termasuk mengelola resep kustom, memfavoritkan resep, serta menyusun rencana makan dan resep pintar berbasis kecerdasan buatan melalui integrasi dengan **Gemini API**.
 
 #### 3.2.2 Activity Diagram
 
@@ -406,7 +406,7 @@ endif
 
 Berdasarkan Gambar 3.5, alur aktivitas proses rekomendasi resep pintar dari bahan sisa dibagi menjadi 3 (tiga) swimlane yaitu Pengguna, Sistem SekosWeb, dan Gemini API. Penjelasan langkah-langkah alurnya adalah sebagai berikut:
 
-1. **Pengguna**: Membuka halaman generator resep, memilih bahan makanan sisa yang tersedia di indekos, memilih jenis alat masak yang dimiliki (misal _rice cooker_), lalu menekan tombol _Generate_.
+1. **Pengguna**: Membuka halaman generator resep, memilih bahan makanan sisa yang tersedia di dapur, memilih jenis alat masak yang dimiliki (misal _rice cooker_), lalu menekan tombol _Generate_.
 2. **Sistem SekosWeb**: Melakukan validasi input. Sistem mewajibkan minimal memilih satu bahan makanan. Jika kosong, sistem memunculkan pesan error dan alur berakhir.
 3. **Sistem SekosWeb**: Jika valid, sistem mengirimkan data bahan dan alat masak ke pihak external Gemini API.
 4. **Gemini API**: Menerima request, memproses formulasi resep kreatif instan berbasis AI, lalu mengirimkan hasilnya kembali ke sistem.
@@ -548,51 +548,106 @@ Berdasarkan Gambar 3.7, sistem terdiri dari empat kelas utama. Kelas **User** me
 Struktur navigasi menggambarkan arsitektur informasi dan peta situs (_sitemap_) dari aplikasi SekosWeb. Struktur ini mendefinisikan hubungan hierarki antarpágina serta alur perpindahan (_flow_) pengguna dari satu halaman ke halaman lainnya. Struktur navigasi dibagi berdasarkan status otentikasi pengguna untuk memastikan batasan akses fitur publik dan terproteksi berjalan dengan benar. Struktur navigasi aplikasi SekosWeb disajikan pada Gambar 3.8 berikut:
 
 ```plantuml
-@startmindmap
-left to right direction
+@startuml
+skinparam handwritten false
+skinparam defaultFontName Arial
+skinparam linetype ortho
 
-skinparam mindmap {
-    BackgroundColor<<guest>> #f59e0b
-    BackgroundColor<<user>> #2563eb
-    BackgroundColor<<both>> #10b981
-    FontColor<<guest>> #000000
-    FontColor<<user>> #ffffff
-    FontColor<<both>> #ffffff
+' Styling
+skinparam state {
+    BorderColor #1f2937
+}
+skinparam state<<guest>> {
+    BackgroundColor #f59e0b
+    FontColor #000000
+}
+skinparam state<<user>> {
+    BackgroundColor #2563eb
+    FontColor #ffffff
+}
+skinparam state<<both>> {
+    BackgroundColor #10b981
+    FontColor #ffffff
 }
 
-* Welcome Page\n(Landing Page) <<both>>
-** Registrasi Akun <<guest>>
-** Login <<guest>>
-*** Lupa Password <<guest>>
-*** Reset Password <<guest>>
-** Detail Resep Publik <<both>>
-** Dashboard\n(Menu Navigasi Utama) <<user>>
-*** Rencana Makan\n(Meal Planner) <<user>>
-**** Tampilan Rencana Makan 7 Hari <<user>>
-**** Hapus Rencana Makan <<user>>
-*** Generator Resep AI <<user>>
-**** Hasil Preview Resep AI <<user>>
-***** Simpan Resep AI <<user>>
-*** Katalog Resep Komunitas <<user>>
-**** Detail Resep Komunitas <<user>>
-***** Simpan ke Favorit <<user>>
-*** Resep Saya\n(My Recipes) <<user>>
-**** Buat Resep Baru <<user>>
-**** Edit Resep <<user>>
-**** Hapus Resep <<user>>
-*** Resep Favorit\n(Favorites) <<user>>
-**** Detail Resep Favorit <<user>>
-**** Hapus dari Favorit <<user>>
-*** Logout <<user>>
+state "Welcome Page (Landing Page)" as Welcome <<both>>
+state "Registrasi Akun" as Register <<guest>>
+state "Login" as Login <<guest>>
+state "Lupa Password" as Forgot <<guest>>
+state "Reset Password" as Reset <<guest>>
+state "Detail Resep Publik" as PublicDetail <<both>>
 
-@endmindmap
+Welcome --> Register : Guest
+Welcome --> Login : Guest
+Welcome --> PublicDetail : Guest/User
+Login --> Forgot
+Forgot --> Reset
+
+state "Authenticated Area (layouts/app.blade.php)" as AuthArea {
+    state "Sidebar / Navigation Bar" as Sidebar
+    
+    state "Dashboard" as Dashboard <<user>>
+    state "Rencana Makan (Meal Planner)" as MealPlanner <<user>>
+    state "Generator Resep AI" as Generator <<user>>
+    state "Katalog Resep Komunitas" as Catalog <<user>>
+    state "Resep Saya (My Recipes)" as MyRecipes <<user>>
+    state "Resep Favorit (Favorites)" as Favorites <<user>>
+    
+    ' Sub-states declarations
+    state "Tampilan Rencana Makan 7 Hari" as MealPlanView
+    state "Hapus Rencana Makan" as MealPlanDelete
+    state "Hasil Preview Resep AI" as PreviewAI
+    state "Simpan Resep AI" as SaveAI
+    state "Detail Resep Komunitas" as DetailComm
+    state "Simpan ke Favorit" as SaveFav
+    state "Buat Resep Baru" as CreateRec
+    state "Edit Resep" as EditRec
+    state "Hapus Resep" as DeleteRec
+    state "Detail Resep Favorit" as DetailFav
+    state "Hapus dari Favorit" as RemoveFav
+    
+    Sidebar --> Dashboard
+    Sidebar <-- Dashboard
+    Sidebar --> MealPlanner
+    Sidebar <-- MealPlanner
+    Sidebar --> Generator
+    Sidebar <-- Generator
+    Sidebar --> Catalog
+    Sidebar <-- Catalog
+    Sidebar --> MyRecipes
+    Sidebar <-- MyRecipes
+    Sidebar --> Favorites
+    Sidebar <-- Favorites
+
+    ' Actions
+    MealPlanner --> MealPlanView
+    MealPlanner --> MealPlanDelete
+    
+    Generator --> PreviewAI
+    PreviewAI --> SaveAI
+    
+    Catalog --> DetailComm
+    DetailComm --> SaveFav
+    
+    MyRecipes --> CreateRec
+    MyRecipes --> EditRec
+    MyRecipes --> DeleteRec
+    
+    Favorites --> DetailFav
+    Favorites --> RemoveFav
+}
+
+Login --> Dashboard : Success Login
+Sidebar --> Welcome : Logout
+
+@enduml
 ```
 
 <p align="center">
   <b>Gambar 3.8</b> Struktur Navigasi Aplikasi SekosWeb
 </p>
 
-Berdasarkan Gambar 3.8, halaman utama (_Welcome Page_) bertindak sebagai pintu masuk utama yang dapat diakses oleh semua pengguna. Pengunjung yang belum terotentikasi (_Guest_) hanya dapat mengakses halaman registrasi, login, lupa password, reset password, dan detail resep publik. Setelah pengguna melakukan login dan masuk sebagai Mahasiswa Indekos (_Authenticated User_), navigasi akan diarahkan ke _Dashboard_ utama yang membuka akses penuh ke menu navigasi utama, meliputi generator rencana makan (_Meal Planner_), generator resep AI, katalog resep komunitas, pengelolaan resep kustom pribadi (_Resep Saya_), serta daftar resep favorit.
+Berdasarkan Gambar 3.8, halaman utama (_Welcome Page_) bertindak sebagai pintu masuk utama yang dapat diakses oleh semua pengguna. Pengunjung yang belum terotentikasi (_Guest_) hanya dapat mengakses halaman registrasi, login, lupa password, reset password, dan detail resep publik. Setelah pengguna melakukan login dan masuk sebagai Pengguna (_Authenticated User_), navigasi akan diarahkan ke _Dashboard_ utama yang membuka akses penuh ke menu navigasi utama, meliputi generator rencana makan (_Meal Planner_), generator resep AI, katalog resep komunitas, pengelolaan resep kustom pribadi (_Resep Saya_), serta daftar resep favorit. Pengguna yang telah terotentikasi tidak perlu kembali ke halaman Dashboard utama terlebih dahulu untuk berpindah fitur, melainkan dapat langsung menavigasi ke halaman lainnya (seperti beralih dari Meal Planner langsung ke Generator Resep AI) secara instan melalui Sidebar / Menu Navigasi Utama yang selalu tersedia di sisi kiri halaman menggunakan global layout `layouts/app.blade.php`.
 
 #### 3.2.5 Perancangan Basis Data
 
@@ -605,64 +660,64 @@ Perancangan basis data dilakukan berdasarkan _Class Diagram_ yang telah dirancan
 
 <p align="center"><b>Tabel 3.2</b> Struktur Tabel <code>users</code></p>
 
-| No. | Nama Kolom        | Tipe Data            | Keterangan                      |
-| :-- | :---------------- | :------------------- | :------------------------------ |
-| 1   | id                | BIGINT (PK)          | _Primary key_, _auto increment_ |
-| 2   | name              | VARCHAR(255)         | Nama lengkap pengguna           |
-| 3   | email             | VARCHAR(255), UNIQUE | Alamat email (unik)             |
-| 4   | email_verified_at | TIMESTAMP, NULL      | Waktu verifikasi email          |
-| 5   | password          | VARCHAR(255)         | Kata sandi ter-_hash_ (Bcrypt)  |
-| 6   | remember_token    | VARCHAR(100), NULL   | Token "ingat saya"              |
-| 7   | created_at        | TIMESTAMP            | Waktu pembuatan akun            |
-| 8   | updated_at        | TIMESTAMP            | Waktu pembaruan terakhir        |
+| No. | Nama Kolom        | Tipe Data            | Keterangan                             |
+| :-- | :---------------- | :------------------- | :------------------------------------- |
+| 1   | user_id           | INT UNSIGNED (PK)    | _Primary key_, _auto increment_        |
+| 2   | name              | VARCHAR(100)         | Nama lengkap pengguna                  |
+| 3   | email             | VARCHAR(100), UNIQUE | Alamat email (unik)                    |
+| 4   | email_verified_at | TIMESTAMP, NULL      | Waktu verifikasi email                 |
+| 5   | password          | VARCHAR(100)         | Kata sandi ter-_hash_ (Bcrypt/Argon2)  |
+| 6   | remember_token    | VARCHAR(100), NULL   | Token "ingat saya"                     |
+| 7   | created_at        | TIMESTAMP            | Waktu pembuatan akun                   |
+| 8   | updated_at        | TIMESTAMP            | Waktu pembaruan terakhir               |
 
 **b. Tabel `recipes`**
 
 <p align="center"><b>Tabel 3.3</b> Struktur Tabel <code>recipes</code></p>
 
-| No. | Nama Kolom       | Tipe Data              | Keterangan                             |
-| :-- | :--------------- | :--------------------- | :------------------------------------- |
-| 1   | id               | BIGINT (PK)            | _Primary key_, _auto increment_        |
-| 2   | title            | VARCHAR(255)           | Judul resep                            |
-| 3   | description      | TEXT, NULL             | Deskripsi singkat resep                |
-| 4   | ingredients      | JSON                   | Daftar bahan masakan (format array)    |
-| 5   | steps            | JSON                   | Langkah-langkah memasak (format array) |
-| 6   | estimated_cost   | INTEGER                | Estimasi biaya masak (dalam Rupiah)    |
-| 7   | cooking_time     | INTEGER                | Durasi memasak (dalam menit)           |
-| 8   | cooking_tool     | VARCHAR(255)           | Alat masak yang digunakan              |
-| 9   | nutritional_info | JSON, NULL             | Informasi gizi (opsional)              |
-| 10  | image_url        | VARCHAR(255), NULL     | URL gambar resep                       |
-| 11  | is_ai_generated  | BOOLEAN                | Penanda resep buatan AI                |
-| 12  | is_public        | BOOLEAN                | Penanda resep publik/komunitas         |
-| 13  | user_id          | BIGINT (FK) → users.id | _Foreign key_ ke tabel users           |
-| 14  | created_at       | TIMESTAMP              | Waktu pembuatan resep                  |
-| 15  | updated_at       | TIMESTAMP              | Waktu pembaruan terakhir               |
+| No. | Nama Kolom       | Tipe Data                               | Keterangan                             |
+| :-- | :--------------- | :-------------------------------------- | :------------------------------------- |
+| 1   | recipe_id        | INT UNSIGNED (PK)                       | _Primary key_, _auto increment_        |
+| 2   | title            | VARCHAR(100)                            | Judul resep                            |
+| 3   | description      | TEXT, NULL                              | Deskripsi singkat resep                |
+| 4   | ingredients      | JSON                                    | Daftar bahan masakan (format array)    |
+| 5   | steps            | JSON                                    | Langkah-langkah memasak (format array) |
+| 6   | estimated_cost   | INT UNSIGNED                            | Estimasi biaya masak (dalam Rupiah)    |
+| 7   | cooking_time     | SMALLINT UNSIGNED                       | Durasi memasak (dalam menit)           |
+| 8   | cooking_tool     | VARCHAR(50)                             | Alat masak yang digunakan              |
+| 9   | nutritional_info | JSON, NULL                              | Informasi gizi (opsional)              |
+| 10  | image_url        | VARCHAR(255), NULL                      | URL/path gambar resep                  |
+| 11  | is_ai_generated  | BOOLEAN                                 | Penanda resep buatan AI                |
+| 12  | is_public        | BOOLEAN                                 | Penanda resep publik/komunitas         |
+| 13  | user_id          | INT UNSIGNED (FK) → users.user_id, NULL | _Foreign key_ ke tabel users           |
+| 14  | created_at       | TIMESTAMP                               | Waktu pembuatan resep                  |
+| 15  | updated_at       | TIMESTAMP                               | Waktu pembaruan terakhir               |
 
 **c. Tabel `saved_recipes`**
 
 <p align="center"><b>Tabel 3.4</b> Struktur Tabel <code>saved_recipes</code></p>
 
-| No. | Nama Kolom | Tipe Data                | Keterangan                      |
-| :-- | :--------- | :----------------------- | :------------------------------ |
-| 1   | id         | BIGINT (PK)              | _Primary key_, _auto increment_ |
-| 2   | user_id    | BIGINT (FK) → users.id   | _Foreign key_ ke tabel users    |
-| 3   | recipe_id  | BIGINT (FK) → recipes.id | _Foreign key_ ke tabel recipes  |
-| 4   | created_at | TIMESTAMP                | Waktu penyimpanan               |
-| 5   | updated_at | TIMESTAMP                | Waktu pembaruan                 |
+| No. | Nama Kolom       | Tipe Data                          | Keterangan                      |
+| :-- | :--------------- | :--------------------------------- | :------------------------------ |
+| 1   | saved_recipe_id  | INT UNSIGNED (PK)                  | _Primary key_, _auto increment_ |
+| 2   | user_id          | INT UNSIGNED (FK) → users.user_id  | _Foreign key_ ke tabel users    |
+| 3   | recipe_id        | INT UNSIGNED (FK) → recipes.recipe_id | _Foreign key_ ke tabel recipes |
+| 4   | created_at       | TIMESTAMP                          | Waktu penyimpanan               |
+| 5   | updated_at       | TIMESTAMP                          | Waktu pembaruan                 |
 
 **d. Tabel `meal_plans`**
 
 <p align="center"><b>Tabel 3.5</b> Struktur Tabel <code>meal_plans</code></p>
 
-| No. | Nama Kolom    | Tipe Data              | Keterangan                               |
-| :-- | :------------ | :--------------------- | :--------------------------------------- |
-| 1   | id            | BIGINT (PK)            | _Primary key_, _auto increment_          |
-| 2   | user_id       | BIGINT (FK) → users.id | _Foreign key_ ke tabel users             |
-| 3   | weekly_budget | INTEGER                | Anggaran makan mingguan (dalam Rupiah)   |
-| 4   | start_date    | DATE                   | Tanggal mulai rencana makan              |
-| 5   | plan_data     | JSON                   | Data rencana makan 7 hari (format array) |
-| 6   | created_at    | TIMESTAMP              | Waktu pembuatan                          |
-| 7   | updated_at    | TIMESTAMP              | Waktu pembaruan                          |
+| No. | Nama Kolom    | Tipe Data                        | Keterangan                               |
+| :-- | :------------ | :------------------------------- | :--------------------------------------- |
+| 1   | meal_plan_id  | INT UNSIGNED (PK)                | _Primary key_, _auto increment_          |
+| 2   | user_id       | INT UNSIGNED (FK) → users.user_id | _Foreign key_ ke tabel users             |
+| 3   | weekly_budget | INT UNSIGNED                     | Anggaran makan mingguan (dalam Rupiah)   |
+| 4   | start_date    | DATE                             | Tanggal mulai rencana makan              |
+| 5   | plan_data     | JSON                             | Data rencana makan 7 hari (format array) |
+| 6   | created_at    | TIMESTAMP                        | Waktu pembuatan                          |
+| 7   | updated_at    | TIMESTAMP                        | Waktu pembaruan                          |
 
 #### 3.2.6 Perancangan Antarmuka Pengguna (User Interface Design)
 
@@ -676,9 +731,9 @@ Tahap perancangan antarmuka pengguna bertujuan untuk menerjemahkan kebutuhan fun
   <small><b>Gambar 3.9</b> Prototype Halaman Utama (Welcome / Landing Page)</small>
 </p>
 
-Halaman utama merupakan gerbang pertama aplikasi yang dapat diakses baik oleh Pengunjung (_Guest_) maupun Mahasiswa Indekos yang sudah masuk. Halaman ini dirancang dengan pembagian komponen sebagai berikut:
+Halaman utama merupakan gerbang pertama aplikasi yang dapat diakses baik oleh Pengunjung (_Guest_) maupun Pengguna yang sudah masuk. Halaman ini dirancang dengan pembagian komponen sebagai berikut:
 
-1. **Header/Navigation Bar**: Bagian atas halaman berisi logo aplikasi "SekosWeb" di sebelah kiri. Pada bagian kanan terdapat navigasi untuk menu publik (Katalog Komunitas) dan tombol akses otentikasi. Jika status adalah Pengunjung, tombol yang tampil adalah "Login" dan "Daftar". Jika status adalah Mahasiswa Indekos Terotentikasi, tombol akan berubah menjadi "Dashboard" dan "Logout".
+1. **Header/Navigation Bar**: Bagian atas halaman berisi logo aplikasi "SekosWeb" di sebelah kiri. Pada bagian kanan terdapat navigasi untuk menu publik (Katalog Komunitas) dan tombol akses otentikasi. Jika status adalah Pengunjung, tombol yang tampil adalah "Login" dan "Daftar". Jika status adalah Pengguna Terotentikasi, tombol akan berubah menjadi "Dashboard" dan "Logout".
 2. **Hero Section**: Bagian tengah atas yang berfungsi menarik perhatian pengguna, berisi judul utama (_heading_) promosi aplikasi, sub-judul penjelasan singkat, serta tombol panggilan aksi (_Call-To-Action_) "Mulai Sekarang" yang mengarah ke halaman pendaftaran.
 3. **Resep Pilihan Komunitas**: Bagian tengah bawah yang menyajikan daftar kartu resep (_recipe cards_) terpopuler yang dibagikan oleh komunitas. Setiap kartu resep menampilkan gambar makanan, judul resep, estimasi biaya, waktu memasak, dan nama pembuatnya. Pengguna dapat mengeklik kartu tersebut untuk melihat detail resep secara penuh.
 4. **Footer**: Bagian paling bawah yang berisi informasi hak cipta aplikasi SekosWeb dan tautan media sosial.
@@ -705,7 +760,7 @@ Halaman otentikasi berfungsi sebagai jembatan bagi pengunjung untuk mendaftarkan
   <small><b>Gambar 3.11</b> Prototype Halaman Dashboard & Katalog Komunitas</small>
 </p>
 
-Dashboard merupakan halaman beranda utama bagi Mahasiswa Indekos setelah berhasil masuk ke sistem, sedangkan Katalog Komunitas adalah pusat pencarian resep publik. Tata letak dirancang menggunakan struktur tata letak aplikasi modern (_App Layout_):
+Dashboard merupakan halaman beranda utama bagi Pengguna setelah berhasil masuk ke sistem, sedangkan Katalog Komunitas adalah pusat pencarian resep publik. Tata letak dirancang menggunakan struktur tata letak aplikasi modern (_App Layout_):
 
 1. **Sidebar Navigation**: Terletak di sisi kiri halaman, berisi menu navigasi utama yaitu Dashboard, _Meal Planner_, Generator Resep, Resep Saya, Resep Favorit, dan tombol Keluar (_Logout_). Sidebar ini bersifat responsif dan dapat disembunyikan pada layar perangkat seluler.
 2. **Content Area**: Terletak di sebelah kanan sidebar sebagai area konten dinamis. Pada beranda Dashboard, area ini menyajikan kartu ringkasan cepat berisi jumlah resep favorit, status rencana makan aktif, dan ucapan selamat datang personal.
@@ -719,7 +774,7 @@ Dashboard merupakan halaman beranda utama bagi Mahasiswa Indekos setelah berhasi
   <small><b>Gambar 3.12</b> Prototype Halaman Generator Rencana Makan (Meal Planner)</small>
 </p>
 
-Halaman ini digunakan oleh mahasiswa indekos untuk menyusun jadwal makan mingguan otomatis berdasarkan batas anggaran keuangan mereka:
+Halaman ini digunakan oleh pengguna untuk menyusun jadwal makan mingguan otomatis berdasarkan batas anggaran keuangan mereka:
 
 1. **Form Input Anggaran**: Terletak di bagian atas area konten utama, berisi formulir masukan berupa kolom angka untuk mengisi batas anggaran belanja makanan selama satu minggu dalam satuan Rupiah (Rp) dan tombol aksi "Generate Rencana Makan".
 2. **Loading State Overlay**: Menyediakan indikator animasi pemrosesan (_loading spinner_) saat sistem sedang mengirimkan data dan menunggu respon dari Gemini API.
@@ -736,7 +791,7 @@ Halaman ini digunakan oleh mahasiswa indekos untuk menyusun jadwal makan minggua
 
 Halaman ini berfungsi asisten memasak pintar yang memproses bahan sisa menjadi resep makanan kreatif:
 
-1. **Panel Pemilihan Bahan (Checkbox Grid)**: Menampilkan daftar bahan makanan yang umum dimiliki anak kos (misal: telur, mie instan, nasi, bawang, cabai, tempe) dalam format grid checkbox. Pengguna cukup mencentang bahan-bahan sisa yang tersedia.
+1. **Panel Pemilihan Bahan (Checkbox Grid)**: Menampilkan daftar bahan makanan yang umum dimiliki pengguna (misal: telur, mie instan, nasi, bawang, cabai, tempe) dalam format grid checkbox. Pengguna cukup mencentang bahan-bahan sisa yang tersedia.
 2. **Dropdown Alat Masak**: Pilihan daftar alat masak yang dimiliki (misal: _Rice Cooker_, Kompor, Wajan, Panci, Microwave) dalam bentuk menu pilihan (_dropdown_).
 3. **Tombol Generate**: Tombol utama berwarna hijau "Cari Resep Pintar" untuk mengirimkan pilihan bahan dan alat ke Gemini API.
 4. **Preview Hasil Rekomendasi AI**: Menampilkan hasil keluaran resep secara detail di bagian bawah, mencakup nama resep rekomendasi, estimasi total biaya bahan, durasi memasak, alat yang digunakan, daftar bahan lengkap, dan instruksi langkah-langkah memasak secara berurutan.
@@ -770,7 +825,20 @@ Halaman ini menyajikan resep-resep pilihan yang telah disimpan oleh pengguna unt
 1. **Kisi-Kisi Kartu Resep Favorit**: Menampilkan daftar seluruh resep yang ditandai oleh pengguna (baik resep hasil generate AI yang disimpan maupun resep komunitas). Setiap kartu dilengkapi dengan tombol penunjuk kategori "Resep AI" atau "Resep Komunitas".
 2. **Aksi Cepat Hapus Bookmark**: Setiap kartu resep favorit dilengkapi dengan tombol ikon tempat sampah atau tombol "Hapus dari Favorit" di pojok kartu, yang memungkinkan pengguna menghapus resep tersebut dari daftar favorit secara instan tanpa perlu masuk ke detail resep terlebih dahulu.
 
+##### 3.2.6.8 Penerapan Prinsip IMK dan Psikologi Pengguna (HCI & User Psychology)
+
+
+Dalam merancang antarmuka pengguna aplikasi SekosWeb, penulis mengadopsi berbagai teori Interaksi Manusia dan Komputer (IMK) serta prinsip-prinsip psikologi pengguna guna menciptakan pengalaman pengguna (_user experience_) yang nyaman, intuitif, dan mengurangi beban kognitif. Beberapa hukum dan konsep psikologi antarmuka yang diterapkan dalam sistem ini dijabarkan sebagai berikut:
+
+1. **Hukum Hick (*Hick's Law*)**: Hukum ini menyatakan bahwa waktu yang dibutuhkan seseorang untuk mengambil keputusan berbanding lurus dengan jumlah dan kompleksitas pilihan yang tersedia. SekosWeb menerapkan hukum ini pada modul generator resep AI dengan membatasi masukan bahan makanan sisa yang paling umum dikonsumsi (15-20 pilihan tombol bahan) daripada membanjiri pengguna dengan ribuan pilihan bahan dalam satu layar. Hal ini mereduksi keraguan pengguna dalam memilih bahan sisa di dapur mereka.
+2. **Hukum Fitts (*Fitts's Law*)**: Hukum ini menetapkan bahwa waktu yang diperlukan untuk berpindah ke suatu target adalah fungsi dari jarak dan ukuran target tersebut. Pada aplikasi SekosWeb, seluruh tombol panggilan aksi utama (seperti tombol "Hasilkan Resep Demo AI", "Simpan Resep", dan "Mulai Sekarang") dirancang dengan ukuran yang besar, kontras warna yang tinggi, dan ditempatkan pada posisi yang mudah dijangkau, khususnya untuk pengguna perangkat _mobile_ yang mengakses menggunakan jempol tangan.
+3. **Hukum Jakob (*Jakob's Law*)**: Hukum ini menyatakan bahwa pengguna mengharapkan aplikasi Anda bekerja dengan cara yang sama seperti aplikasi lain yang sudah mereka ketahui. SekosWeb mengadopsi standar kegunaan industri, seperti penggunaan Navigation Bar di bagian atas untuk navigasi utama, ikon profil di kanan atas, serta penggunaan grid kartu resep yang lazim ditemukan pada platform kuliner populer. Hal ini membuat pengguna tidak perlu belajar dari nol untuk memahami alur aplikasi.
+4. **Efek Estetika-Usabilitas (*Aesthetic-Usability Effect*)**: Pengguna cenderung mempersepsikan antarmuka yang estetik sebagai antarmuka yang lebih mudah digunakan dan lebih tepercaya. SekosWeb dirancang dengan visual modern menggunakan harmoni warna emerald green, tata letak kartu yang rapi, tipografi Outfit dan Plus Jakarta Sans yang bersih, serta dukungan mode gelap (*dark mode*) bawaan. Desain visual yang premium ini terbukti meningkatkan kenyamanan mental pengguna selama berinteraksi dengan sistem.
+5. **Efek Zeigarnik (*Zeigarnik Effect*)**: Teori psikologi ini menyatakan bahwa seseorang akan mengingat tugas yang belum selesai atau tertunda secara lebih kuat daripada tugas yang sudah selesai. SekosWeb memanfaatkan konsep ini pada fitur **Uji Coba AI Mode Tamu**. Pengunjung umum diberikan kesempatan merancang resep AI, namun resep tersebut ditandai sebagai "belum disimpan" dan disertai banner ajakan untuk mendaftar akun gratis agar dapat menyimpannya secara otomatis. Keadaan "tugas belum selesai" ini memotivasi psikologi pengunjung untuk segera mendaftar akun demi mempertahankan resep yang telah dihasilkan.
+6. **Perceived Performance & Progressive Disclosure**: Untuk mengurangi kecemasan pengguna saat menunggu respons API Gemini yang memakan waktu beberapa detik, SekosWeb menerapkan taktik psikologis berupa *Rotating Loading Phrases* ("Mengecek sisa telur...", "Memanggil koki AI SekosWeb...", "Menghitung biaya pasar..."). Frasa yang dinamis ini menghibur pengguna dan memberikan persepsi bahwa sistem sedang bekerja secara aktif di balik layar, sehingga mengurangi durasi tunggu yang dirasakan secara psikologis oleh pengguna.
+
 ### 3.3 Tahap Implementasi (Implementation)
+
 
 Tahap implementasi merupakan fase ketiga dalam model _Waterfall_ di mana rancangan sistem, basis data, dan antarmuka pengguna diterjemahkan ke dalam kode program yang siap dijalankan. Tahap implementasi pada pengembangan aplikasi SekosWeb didokumentasikan secara rinci sebagai berikut:
 
@@ -800,7 +868,7 @@ Penggunaan tipe data `json` pada kolom `plan_data` memungkinkan penyimpanan data
 
 #### 3.3.3 Implementasi Logika Bisnis (Controller & Service)
 Logika bisnis utama SekosWeb dibagi menjadi dua fungsi utama kecerdasan buatan (AI):
-1. **Layanan Koneksi Gemini API (`GeminiService`)**: Bertugas melakukan inisialisasi API Key dari berkas konfigurasi `.env`, merumuskan _prompt_ sistem (instruksi peran koki profesional hemat anak kos), mengirimkan data masukan pengguna melalui protokol HTTP POST ke API Google, dan menangani pembersihan format JSON yang dikembalikan sebelum dikirim kembali ke pengendali.
+1. **Layanan Koneksi Gemini API (`GeminiService`)**: Bertugas melakukan inisialisasi API Key dari berkas konfigurasi `.env`, merumuskan _prompt_ sistem (instruksi peran koki profesional hemat dan ahli gizi keluarga), mengirimkan data masukan pengguna melalui protokol HTTP POST ke API Google, dan menangani pembersihan format JSON yang dikembalikan sebelum dikirim kembali ke pengendali.
 2. **Pengendali Rencana Makan (`MealPlannerController`)**: Mengambil input batas anggaran belanja mingguan dari _view_, meneruskannya ke layanan `GeminiService` untuk diproses AI, memvalidasi hasil kalkulasi agar tidak melebihi anggaran, lalu menyimpannya ke basis data MySQL dengan status login pengguna.
 
 #### 3.3.4 Implementasi Antarmuka (View Blade & Tailwind CSS)
@@ -864,7 +932,7 @@ Metode `callGemini` di atas menggunakan opsi `'responseMimeType' => 'application
 
 Tahap pengujian merupakan fase keempat dalam model _Waterfall_ yang bertujuan untuk memverifikasi dan memvalidasi bahwa seluruh fungsionalitas sistem yang telah diimplementasikan berjalan dengan benar sesuai spesifikasi kebutuhan fungsional yang telah didefinisikan pada sub-bab 3.1 dan bebas dari kesalahan fatal (_critical bug_). Pengujian dilakukan secara sistematis terhadap setiap modul fitur aplikasi SekosWeb sebelum memasuki tahap penerapan (_deployment_).
 
-#### 3.4.1 Rencana Pengujian
+#### 3.4.1 Rencana Pengujian Black Box Testing
 
 Pengujian pada aplikasi SekosWeb dilaksanakan menggunakan metode _Black Box Testing_ (Pengujian Kotak Hitam) sebagaimana telah diuraikan pada landasan teori sub-bab 2.1.11. Metode ini dipilih karena berfokus pada verifikasi fungsionalitas sistem dari perspektif pengguna akhir (_end-user_), yaitu dengan menguji kesesuaian antara masukan (_input_) yang diberikan dengan keluaran (_output_) yang dihasilkan oleh sistem tanpa memeriksa struktur kode program internal (Pressman & Maxim, 2019).
 
@@ -885,110 +953,131 @@ Cakupan pengujian dirancang berdasarkan kebutuhan fungsional pada Tabel 3.1 dan 
 
 Kriteria keberhasilan pengujian (_pass criteria_) dinyatakan berhasil apabila keluaran aktual sistem (misalnya pesan sukses, perpindahan halaman, penyimpanan data ke basis data, atau pesan kesalahan validasi) sesuai dengan hasil yang diharapkan berdasarkan skenario masukan yang diberikan.
 
-#### 3.4.2 Skenario dan Hasil Pengujian
+#### 3.4.2 Rencana Pengujian User Acceptance Testing (UAT)
 
-Berikut disajikan skenario pengujian beserta hasil pengujian untuk setiap modul fitur aplikasi SekosWeb menggunakan metode _Black Box Testing_.
+Selain pengujian teknis menggunakan _Black Box Testing_, penelitian ini juga melakukan pengujian kelayakan dan penerimaan sistem dari perspektif pengguna akhir menggunakan metode _User Acceptance Testing_ (UAT) dan Skala Likert 5-titik. Pengujian ini bertujuan untuk mengukur tingkat kepuasan, kemudahan penggunaan, kenyamanan estetika visual, dan ketepatan fungsional platform SekosWeb saat dioperasikan oleh responden.
+
+Pengujian UAT ini melibatkan **30 (tiga puluh) orang responden** yang mewakili masyarakat umum (terdiri dari pekerja profesional, ibu rumah tangga, dan mahasiswa) sebagai representasi target pengguna platform SekosWeb. Sebelum mengisi kuisioner evaluasi, responden diminta untuk menjalankan 5 (lima) skenario tugas uji coba (*task scenarios*) secara berurutan pada sistem. Rincian skenario tugas uji coba tersebut disajikan pada Tabel 3.13 berikut:
+
+<p align="center"><b>Tabel 3.13</b> Skenario Tugas Uji Coba UAT (Task Scenarios)</p>
+
+| ID Tugas | Nama Skenario Tugas | Deskripsi Instruksi Tugas Responden |
+| :--- | :--- | :--- |
+| **TASK-01** | Otentikasi dan Registrasi | Responden melakukan pendaftaran akun baru dengan data valid, lalu masuk (*login*) ke sistem. |
+| **TASK-02** | Rekomendasi Resep AI | Responden memilih bahan makanan sisa yang tersedia (misal: telur dan mie) dan alat masak (misal: kompor gas), lalu menekan tombol generate resep AI. |
+| **TASK-03** | Penyimpanan Resep Favorit | Responden menyimpan resep hasil AI ke database pribadi dan membookmark resep dari katalog komunitas. |
+| **TASK-04** | Penyusunan Rencana Makan AI | Responden memasukkan batas anggaran mingguan sebesar Rp 150.000,- untuk menyusun rencana menu makan mingguan otomatis. |
+| **TASK-05** | Pembuatan Resep Kustom | Responden membuat resep kustom baru secara manual dan mempublikasikannya ke halaman komunitas. |
+
+Setelah menyelesaikan seluruh skenario tugas di atas, responden mengisi kuisioner yang berisi 10 (sepuluh) butir pernyataan instrumen evaluasi. Kisi-kisi instrumen kuisioner UAT ini dibagi menjadi 5 (lima) aspek indikator (Usability, Information Quality, Aesthetic Appeal, Functional Adequacy, dan Overall Satisfaction) sebagaimana dijabarkan pada Tabel 3.14 berikut:
+
+<p align="center"><b>Tabel 3.14</b> Kisi-kisi Instrumen Kuisioner UAT</p>
+
+| Aspek Indikator | ID Pernyataan | Butir Pernyataan Kuisioner Evaluasi UAT |
+| :--- | :--- | :--- |
+| **Usability (U)** | U1 | Antarmuka aplikasi SekosWeb mudah dipahami oleh pengguna. |
+| | U2 | Alur navigasi antar-halaman pada platform berjalan secara logis. |
+| **Information Quality (IQ)** | IQ1 | Rekomendasi resep dari AI disajikan dengan langkah memasak yang jelas. |
+| | IQ2 | Rencana menu makan mingguan yang dihasilkan memuat menu harian yang variatif. |
+| **Aesthetic Appeal (A)** | A1 | Desain tata letak visual platform terlihat estetik bagi pengguna. |
+| | A2 | Fitur mode gelap (*dark mode*) memberikan kenyamanan visual saat digunakan. |
+| **Functional Adequacy (FA)** | FA1 | Fitur generator resep AI merekomendasikan masakan secara akurat sesuai bahan yang tersedia. |
+| | FA2 | Rencana anggaran makan mingguan (*budget constraint*) dipatuhi secara ketat oleh sistem tanpa melebihi batas masukan. |
+| **Overall Satisfaction (S)** | S1 | Platform SekosWeb membantu saya menghemat pengeluaran belanja pangan harian. |
+| | S2 | Secara keseluruhan, saya merasa puas dengan solusi platform digital SekosWeb. |
+
+Kuisioner diukur menggunakan Skala Likert 5-titik: *Sangat Setuju (SS)* bernilai 5, *Setuju (S)* bernilai 4, *Cukup/Netral (C)* bernilai 3, *Tidak Setuju (TS)* bernilai 2, dan *Sangat Tidak Setuju (STS)* bernilai 1. Persentase skor kelayakan akhir dihitung berdasarkan total jawaban responden dan dikonversi ke dalam persentase indeks kelayakan (Sugiyono, 2019). Hasil persentase tersebut selanjutnya diinterpretasikan ke dalam kriteria kelayakan kualitatif dengan pembagian interval sebagai berikut:
+- **81,00% - 100,00%**: Sangat Layak / Sangat Diterima
+- **61,00% - 80,00%**: Layak / Diterima
+- **41,00% - 60,00%**: Cukup Layak / Cukup Diterima
+- **21,00% - 40,00%**: Kurang Layak / Kurang Diterima
+- **0,00% - 20,00%**: Sangat Tidak Layak / Sangat Tidak Diterima
+
+Hasil perhitungan data UAT nyata dari responden dibahas lebih lanjut pada Bab IV.
+
+#### 3.4.3 Skenario Pengujian Black Box Testing
+
+Berikut disajikan skenario rencana pengujian untuk setiap modul fitur aplikasi SekosWeb menggunakan metode _Black Box Testing_.
 
 ##### a. Pengujian Modul Registrasi Akun
 
-<p align="center"><b>Tabel 3.6</b> Hasil Pengujian Modul Registrasi Akun</p>
+<p align="center"><b>Tabel 3.6</b> Rencana Pengujian Modul Registrasi Akun</p>
 
-| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
-| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
-| 1 | Registrasi dengan data valid lengkap | Nama: "Budi Santoso", Email: "budi@mail.com", Password: "password123", Konfirmasi Password: "password123" | Sistem menyimpan data akun ke basis data, menampilkan pesan "Akun berhasil dibuat!", dan mengarahkan pengguna ke halaman login. | Sesuai harapan | ✅ Valid |
-| 2 | Registrasi dengan seluruh kolom dikosongkan | Nama: (kosong), Email: (kosong), Password: (kosong), Konfirmasi Password: (kosong) | Sistem menampilkan pesan kesalahan validasi pada setiap kolom yang wajib diisi dan tidak menyimpan data ke basis data. | Sesuai harapan | ✅ Valid |
-| 3 | Registrasi dengan email yang sudah terdaftar | Nama: "Andi Pratama", Email: "budi@mail.com" (sudah ada), Password: "password456", Konfirmasi Password: "password456" | Sistem menampilkan pesan kesalahan "Email sudah terdaftar" dan tidak membuat akun baru. | Sesuai harapan | ✅ Valid |
-| 4 | Registrasi dengan password kurang dari 8 karakter | Nama: "Citra Dewi", Email: "citra@mail.com", Password: "123", Konfirmasi Password: "123" | Sistem menampilkan pesan kesalahan validasi bahwa password minimal 8 karakter. | Sesuai harapan | ✅ Valid |
-| 5 | Registrasi dengan konfirmasi password tidak cocok | Nama: "Dina Safitri", Email: "dina@mail.com", Password: "password123", Konfirmasi Password: "password999" | Sistem menampilkan pesan kesalahan bahwa konfirmasi password tidak sesuai. | Sesuai harapan | ✅ Valid |
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan |
+| :-- | :----------------- | :----------- | :-------------------- |
+ | 1 | Registrasi dengan data valid lengkap | Nama: "Budi Santoso", Email: "budi@mail.com", Password: "password123", Konfirmasi Password: "password123" | Sistem menyimpan data akun ke basis data, menampilkan pesan "Akun berhasil dibuat!", dan mengarahkan pengguna ke halaman login. |
+ | 2 | Registrasi dengan seluruh kolom dikosongkan | Nama: (kosong), Email: (kosong), Password: (kosong), Konfirmasi Password: (kosong) | Sistem menampilkan pesan kesalahan validasi pada setiap kolom yang wajib diisi dan tidak menyimpan data ke basis data. |
+ | 3 | Registrasi dengan email yang sudah terdaftar | Nama: "Andi Pratama", Email: "budi@mail.com" (sudah ada), Password: "password456", Konfirmasi Password: "password456" | Sistem menampilkan pesan kesalahan "Email sudah terdaftar" dan tidak membuat akun baru. |
+ | 4 | Registrasi dengan password kurang dari 8 karakter | Nama: "Citra Dewi", Email: "citra@mail.com", Password: "123", Konfirmasi Password: "123" | Sistem menampilkan pesan kesalahan validasi bahwa password minimal 8 karakter. |
+ | 5 | Registrasi dengan konfirmasi password tidak cocok | Nama: "Dina Safitri", Email: "dina@mail.com", Password: "password123", Konfirmasi Password: "password999" | Sistem menampilkan pesan kesalahan bahwa konfirmasi password tidak sesuai. |
 
 ##### b. Pengujian Modul Login
 
-<p align="center"><b>Tabel 3.7</b> Hasil Pengujian Modul Login</p>
+<p align="center"><b>Tabel 3.7</b> Rencana Pengujian Modul Login</p>
 
-| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
-| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
-| 1 | Login dengan kredensial valid | Email: "budi@mail.com", Password: "password123" | Sistem memverifikasi kredensial, membuat sesi login, menampilkan pesan "Selamat datang kembali, Budi Santoso!", dan mengarahkan ke halaman utama. | Sesuai harapan | ✅ Valid |
-| 2 | Login dengan email yang tidak terdaftar | Email: "tidakada@mail.com", Password: "password123" | Sistem menampilkan pesan kesalahan "Email atau password yang Anda masukkan salah." dan tetap di halaman login. | Sesuai harapan | ✅ Valid |
-| 3 | Login dengan password yang salah | Email: "budi@mail.com", Password: "passwordsalah" | Sistem menampilkan pesan kesalahan "Email atau password yang Anda masukkan salah." dan tetap di halaman login. | Sesuai harapan | ✅ Valid |
-| 4 | Login dengan kolom email dan password dikosongkan | Email: (kosong), Password: (kosong) | Sistem menampilkan pesan kesalahan validasi pada kolom yang wajib diisi. | Sesuai harapan | ✅ Valid |
-| 5 | Logout dari sistem | Pengguna menekan tombol "Keluar" pada navigasi | Sistem menghapus sesi login, menampilkan pesan "Anda telah berhasil keluar.", dan mengarahkan ke halaman utama sebagai pengunjung. | Sesuai harapan | ✅ Valid |
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan |
+| :-- | :----------------- | :----------- | :-------------------- |
+ | 1 | Login dengan kredensial valid | Email: "budi@mail.com", Password: "password123" | Sistem memverifikasi kredensial, membuat sesi login, menampilkan pesan "Selamat datang kembali, Budi Santoso!", dan mengarahkan ke halaman utama. |
+ | 2 | Login dengan email yang tidak terdaftar | Email: "tidakada@mail.com", Password: "password123" | Sistem menampilkan pesan kesalahan "Email atau password yang Anda masukkan salah." dan tetap di halaman login. |
+ | 3 | Login dengan password yang salah | Email: "budi@mail.com", Password: "passwordsalah" | Sistem menampilkan pesan kesalahan "Email atau password yang Anda masukkan salah." dan tetap di halaman login. |
+ | 4 | Login dengan kolom email dan password dikosongkan | Email: (kosong), Password: (kosong) | Sistem menampilkan pesan kesalahan validasi pada kolom yang wajib diisi. |
+ | 5 | Logout dari sistem | Pengguna menekan tombol "Keluar" pada navigasi | Sistem menghapus sesi login, menampilkan pesan "Anda telah berhasil keluar.", dan mengarahkan ke halaman utama sebagai pengunjung. |
 
 ##### c. Pengujian Modul Reset Password
 
-<p align="center"><b>Tabel 3.8</b> Hasil Pengujian Modul Reset Password</p>
+<p align="center"><b>Tabel 3.8</b> Rencana Pengujian Modul Reset Password</p>
 
-| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
-| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
-| 1 | Mengirim tautan reset password dengan email terdaftar | Email: "budi@mail.com" | Sistem mengirimkan tautan reset password ke email pengguna dan menampilkan pesan "Tautan reset password telah berhasil dikirim ke email Anda." | Sesuai harapan | ✅ Valid |
-| 2 | Mengirim tautan reset password dengan email tidak terdaftar | Email: "tidakada@mail.com" | Sistem menampilkan pesan kesalahan "Email tidak terdaftar di sistem kami." | Sesuai harapan | ✅ Valid |
-| 3 | Reset password dengan data valid melalui tautan | Token: (valid), Email: "budi@mail.com", Password Baru: "newpass123", Konfirmasi: "newpass123" | Sistem memperbarui password di basis data, menampilkan pesan "Password Anda berhasil diperbarui!", dan mengarahkan ke halaman login. | Sesuai harapan | ✅ Valid |
-| 4 | Reset password dengan token yang sudah kedaluwarsa (>60 menit) | Token: (kedaluwarsa), Email: "budi@mail.com", Password Baru: "newpass123", Konfirmasi: "newpass123" | Sistem menampilkan pesan kesalahan "Tautan reset password sudah kedaluwarsa." dan menghapus token dari basis data. | Sesuai harapan | ✅ Valid |
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan |
+| :-- | :----------------- | :----------- | :-------------------- |
+ | 1 | Mengirim tautan reset password dengan email terdaftar | Email: "budi@mail.com" | Sistem mengirimkan tautan reset password ke email pengguna dan menampilkan pesan "Tautan reset password telah berhasil dikirim ke email Anda." |
+ | 2 | Mengirim tautan reset password dengan email tidak terdaftar | Email: "tidakada@mail.com" | Sistem menampilkan pesan kesalahan "Email tidak terdaftar di sistem kami." |
+ | 3 | Reset password dengan data valid melalui tautan | Token: (valid), Email: "budi@mail.com", Password Baru: "newpass123", Konfirmasi: "newpass123" | Sistem memperbarui password di basis data, menampilkan pesan "Password Anda berhasil diperbarui!", dan mengarahkan ke halaman login. |
+ | 4 | Reset password dengan token yang sudah kedaluwarsa (>60 menit) | Token: (kedaluwarsa), Email: "budi@mail.com", Password Baru: "newpass123", Konfirmasi: "newpass123" | Sistem menampilkan pesan kesalahan "Tautan reset password sudah kedaluwarsa." dan menghapus token dari basis data. |
 
 ##### d. Pengujian Modul Generator Rencana Makan (Meal Planner)
 
-<p align="center"><b>Tabel 3.9</b> Hasil Pengujian Modul Generator Rencana Makan</p>
+<p align="center"><b>Tabel 3.9</b> Rencana Pengujian Modul Generator Rencana Makan</p>
 
-| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
-| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
-| 1 | Generate rencana makan dengan anggaran valid | Anggaran Mingguan: Rp 150.000 | Sistem mengirimkan permintaan ke Gemini API, menerima respons rencana makan 7 hari (pagi, siang, malam), menyimpan data ke basis data, dan menampilkan jadwal makan lengkap beserta total estimasi biaya. | Sesuai harapan | ✅ Valid |
-| 2 | Generate rencana makan dengan kolom anggaran dikosongkan | Anggaran Mingguan: (kosong) | Sistem menampilkan pesan kesalahan validasi bahwa kolom anggaran wajib diisi. | Sesuai harapan | ✅ Valid |
-| 3 | Generate rencana makan dengan nilai anggaran nol atau negatif | Anggaran Mingguan: 0 atau -50000 | Sistem menampilkan pesan kesalahan validasi bahwa anggaran harus bernilai positif (minimal 1). | Sesuai harapan | ✅ Valid |
-| 4 | Menghapus rencana makan yang sudah tersimpan | Pengguna menekan tombol "Hapus Rencana Makan" pada rencana yang aktif | Sistem menghapus data rencana makan dari basis data dan mengembalikan tampilan ke form input anggaran. | Sesuai harapan | ✅ Valid |
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan |
+| :-- | :----------------- | :----------- | :-------------------- |
+ | 1 | Generate rencana makan dengan anggaran valid | Anggaran Mingguan: Rp 150.000 | Sistem mengirimkan permintaan ke Gemini API, menerima respons rencana makan 7 hari (pagi, siang, malam), menyimpan data ke basis data, dan menampilkan jadwal makan lengkap beserta total estimasi biaya. |
+ | 2 | Generate rencana makan dengan kolom anggaran dikosongkan | Anggaran Mingguan: (kosong) | Sistem menampilkan pesan kesalahan validasi bahwa kolom anggaran wajib diisi. |
+ | 3 | Generate rencana makan dengan nilai anggaran nol atau negatif | Anggaran Mingguan: 0 atau -50000 | Sistem menampilkan pesan kesalahan validasi bahwa anggaran harus bernilai positif (minimal 1). |
+ | 4 | Menghapus rencana makan yang sudah tersimpan | Pengguna menekan tombol "Hapus Rencana Makan" pada rencana yang aktif | Sistem menghapus data rencana makan dari basis data dan mengembalikan tampilan ke form input anggaran. |
 
 ##### e. Pengujian Modul Generator Resep AI dari Bahan Sisa
 
-<p align="center"><b>Tabel 3.10</b> Hasil Pengujian Modul Generator Resep AI</p>
+<p align="center"><b>Tabel 3.10</b> Rencana Pengujian Modul Generator Resep AI</p>
 
-| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
-| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
-| 1 | Generate resep dengan bahan dan alat masak valid | Bahan: Telur, Mie Instan, Bawang Merah; Alat Masak: Kompor Gas | Sistem mengirimkan permintaan ke Gemini API dan menampilkan halaman _preview_ resep hasil AI yang berisi judul, deskripsi, daftar bahan, langkah memasak, estimasi biaya, waktu masak, dan informasi gizi. | Sesuai harapan | ✅ Valid |
-| 2 | Generate resep tanpa memilih bahan makanan sama sekali | Bahan: (tidak ada yang dipilih); Alat Masak: Rice Cooker | Sistem menampilkan pesan kesalahan validasi bahwa minimal harus memilih 1 (satu) bahan makanan. | Sesuai harapan | ✅ Valid |
-| 3 | Menyimpan resep hasil AI ke basis data | Pengguna menekan tombol "Simpan ke Resep Saya" pada halaman _preview_ resep AI | Sistem menyimpan data resep ke basis data dengan penanda `is_ai_generated = true`, menghapus data sesi sementara, menampilkan pesan "Resep hasil AI berhasil disimpan!", dan mengarahkan ke halaman detail resep. | Sesuai harapan | ✅ Valid |
-| 4 | Membatalkan penyimpanan resep hasil AI | Pengguna menekan tombol "Batal" pada halaman _preview_ resep AI | Sistem menghapus data resep sementara dari sesi, menampilkan pesan "Resep hasil AI telah dibuang.", dan mengarahkan kembali ke halaman generator resep. | Sesuai harapan | ✅ Valid |
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan |
+| :-- | :----------------- | :----------- | :-------------------- |
+ | 1 | Generate resep dengan bahan dan alat masak valid | Bahan: Telur, Mie Instan, Bawang Merah; Alat Masak: Kompor Gas | Sistem mengirimkan permintaan ke Gemini API dan menampilkan halaman _preview_ resep hasil AI yang berisi judul, deskripsi, daftar bahan, langkah memasak, estimasi biaya, waktu masak, dan informasi gizi. |
+ | 2 | Generate resep tanpa memilih bahan makanan sama sekali | Bahan: (tidak ada yang dipilih); Alat Masak: Rice Cooker | Sistem menampilkan pesan kesalahan validasi bahwa minimal harus memilih 1 (satu) bahan makanan. |
+ | 3 | Menyimpan resep hasil AI ke basis data | Pengguna menekan tombol "Simpan ke Resep Saya" pada halaman _preview_ resep AI | Sistem menyimpan data resep ke basis data dengan penanda `is_ai_generated = true`, menghapus data sesi sementara, menampilkan pesan "Resep hasil AI berhasil disimpan!", dan mengarahkan ke halaman detail resep. |
+ | 4 | Membatalkan penyimpanan resep hasil AI | Pengguna menekan tombol "Batal" pada halaman _preview_ resep AI | Sistem menghapus data resep sementara dari sesi, menampilkan pesan "Resep hasil AI telah dibuang.", dan mengarahkan kembali ke halaman generator resep. |
 
 ##### f. Pengujian Modul Manajemen Resep Kustom (CRUD)
 
-<p align="center"><b>Tabel 3.11</b> Hasil Pengujian Modul Manajemen Resep Kustom</p>
+<p align="center"><b>Tabel 3.11</b> Rencana Pengujian Modul Manajemen Resep Kustom</p>
 
-| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
-| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
-| 1 | Membuat resep kustom baru dengan data valid lengkap | Judul: "Nasi Goreng Telur", Deskripsi: "Resep sederhana anak kos", Bahan: "2 butir telur\n3 sdm kecap manis", Langkah: "Panaskan wajan\nMasukkan telur", Biaya: 8000, Waktu: 10, Alat: "Wajan", Publik: Ya | Sistem menyimpan resep ke basis data dengan status `is_public = true`, menampilkan pesan "Resep kustom Anda berhasil dibagikan!", dan mengarahkan ke halaman detail resep. Resep tampil di katalog komunitas. | Sesuai harapan | ✅ Valid |
-| 2 | Membuat resep kustom dengan kolom wajib dikosongkan | Judul: (kosong), Bahan: (kosong), Langkah: (kosong), Biaya: (kosong), Waktu: (kosong) | Sistem menampilkan pesan kesalahan validasi pada setiap kolom wajib yang kosong dan tidak menyimpan data ke basis data. | Sesuai harapan | ✅ Valid |
-| 3 | Membuat resep kustom dengan unggah foto format valid | Judul: "Telur Dadar", data lain lengkap, Foto: "telur_dadar.jpg" (format JPEG, ukuran < 2 MB) | Sistem menyimpan file gambar ke direktori `public/uploads/recipes/`, menyimpan URL gambar ke kolom `image_url` di basis data, dan menampilkan foto resep pada halaman detail. | Sesuai harapan | ✅ Valid |
-| 4 | Mengedit resep kustom yang sudah ada | Mengubah Judul dari "Nasi Goreng Telur" menjadi "Nasi Goreng Spesial" dan mengubah Biaya dari 8000 menjadi 12000 | Sistem memperbarui data resep di basis data, menampilkan pesan "Resep berhasil diperbarui!", dan menampilkan data yang sudah diperbarui pada halaman detail resep. | Sesuai harapan | ✅ Valid |
-| 5 | Menghapus resep kustom milik sendiri | Pengguna menekan tombol "Hapus" pada resep kustom yang pernah dibuat | Sistem menghapus data resep dan file gambar terkait dari sistem, menampilkan pesan "Resep berhasil dihapus!", dan mengarahkan ke halaman Resep Saya. | Sesuai harapan | ✅ Valid |
-| 6 | Mengakses halaman edit resep milik pengguna lain | Pengguna mencoba mengakses URL `/recipes/{id}/edit` untuk resep milik pengguna lain | Sistem menolak akses dengan menampilkan halaman error _403 Forbidden_ dan pesan "Anda tidak memiliki akses untuk mengubah resep ini." | Sesuai harapan | ✅ Valid |
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan |
+| :-- | :----------------- | :----------- | :-------------------- |
+ | 1 | Membuat resep kustom baru dengan data valid lengkap | Judul: "Nasi Goreng Telur", Deskripsi: "Resep sederhana dan praktis", Bahan: "2 butir telur\n3 sdm kecap manis", Langkah: "Panaskan wajan\nMasukkan telur", Biaya: 8000, Waktu: 10, Alat: "Wajan", Publik: Ya | Sistem menyimpan resep ke basis data dengan status `is_public = true`, menampilkan pesan "Resep kustom Anda berhasil dibagikan!", dan mengarahkan ke halaman detail resep. Resep tampil di katalog komunitas. |
+ | 2 | Membuat resep kustom dengan kolom wajib dikosongkan | Judul: (kosong), Bahan: (kosong), Langkah: (kosong), Biaya: (kosong), Waktu: (kosong) | Sistem menampilkan pesan kesalahan validasi pada setiap kolom wajib yang kosong dan tidak menyimpan data ke basis data. |
+ | 3 | Membuat resep kustom dengan unggah foto format valid | Judul: "Telur Dadar", data lain lengkap, Foto: "telur_dadar.jpg" (format JPEG, ukuran < 2 MB) | Sistem menyimpan file gambar ke direktori `public/uploads/recipes/`, menyimpan URL gambar ke kolom `image_url` di basis data, dan menampilkan foto resep pada halaman detail. |
+ | 4 | Mengedit resep kustom yang sudah ada | Mengubah Judul dari "Nasi Goreng Telur" menjadi "Nasi Goreng Spesial" dan mengubah Biaya dari 8000 menjadi 12000 | Sistem memperbarui data resep di basis data, menampilkan pesan "Resep berhasil diperbarui!", dan menampilkan data yang sudah diperbarui pada halaman detail resep. |
+ | 5 | Menghapus resep kustom milik sendiri | Pengguna menekan tombol "Hapus" pada resep kustom yang pernah dibuat | Sistem menghapus data resep dan file gambar terkait dari sistem, menampilkan pesan "Resep berhasil dihapus!", dan mengarahkan ke halaman Resep Saya. |
+ | 6 | Mengakses halaman edit resep milik pengguna lain | Pengguna mencoba mengakses URL `/recipes/{id}/edit` untuk resep milik pengguna lain | Sistem menolak akses dengan menampilkan halaman error _403 Forbidden_ dan pesan "Anda tidak memiliki akses untuk mengubah resep ini." |
 
 ##### g. Pengujian Modul Bookmark / Simpan Resep Favorit
 
-<p align="center"><b>Tabel 3.12</b> Hasil Pengujian Modul Bookmark Resep Favorit</p>
+<p align="center"><b>Tabel 3.12</b> Rencana Pengujian Modul Bookmark Resep Favorit</p>
 
-| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan | Hasil Pengujian | Status |
-| :-- | :----------------- | :----------- | :-------------------- | :-------------- | :----- |
-| 1 | Menyimpan resep ke daftar favorit | Pengguna menekan tombol "Simpan ke Favorit" pada halaman detail resep | Sistem menyimpan relasi _user-recipe_ ke tabel `saved_recipes` di basis data, menampilkan pesan "Resep berhasil ditambahkan ke Favorit Anda.", dan mengubah tampilan tombol menjadi "Hapus dari Favorit". | Sesuai harapan | ✅ Valid |
-| 2 | Menghapus resep dari daftar favorit | Pengguna menekan tombol "Hapus dari Favorit" pada halaman detail resep atau halaman daftar favorit | Sistem menghapus relasi _user-recipe_ dari tabel `saved_recipes`, menampilkan pesan "Resep dihapus dari Favorit Anda.", dan mengubah tampilan tombol kembali menjadi "Simpan ke Favorit". | Sesuai harapan | ✅ Valid |
-| 3 | Menyimpan resep yang sudah ada di daftar favorit (duplikat) | Pengguna mencoba menyimpan resep yang sudah ada di daftar favorit melalui manipulasi request | Sistem menggunakan metode `firstOrCreate` sehingga tidak terjadi duplikasi data di basis data. Sistem tetap menampilkan pesan sukses tanpa membuat entri ganda. | Sesuai harapan | ✅ Valid |
-
-#### 3.4.3 Kesimpulan Hasil Pengujian
-
-Berdasarkan hasil pengujian _Black Box Testing_ yang telah dilaksanakan pada 7 (tujuh) modul fitur aplikasi SekosWeb, diperoleh rekapitulasi hasil pengujian sebagaimana disajikan pada Tabel 3.13 berikut:
-
-<p align="center"><b>Tabel 3.13</b> Rekapitulasi Hasil Pengujian</p>
-
-| No. | Modul Pengujian | Jumlah Skenario | Berhasil (✅) | Gagal (❌) |
-| :-- | :-------------- | :-------------- | :------------ | :--------- |
-| 1 | Registrasi Akun | 5 | 5 | 0 |
-| 2 | Login & Logout | 5 | 5 | 0 |
-| 3 | Reset Password | 4 | 4 | 0 |
-| 4 | Generator Rencana Makan (_Meal Planner_) | 4 | 4 | 0 |
-| 5 | Generator Resep AI dari Bahan Sisa | 4 | 4 | 0 |
-| 6 | Manajemen Resep Kustom (CRUD) | 6 | 6 | 0 |
-| 7 | Bookmark / Simpan Resep Favorit | 3 | 3 | 0 |
-| | **Total** | **31** | **31** | **0** |
-
-Berdasarkan Tabel 3.13, dari total **31 (tiga puluh satu) skenario pengujian** yang dilaksanakan mencakup skenario valid maupun invalid, seluruhnya **(100%)** menghasilkan keluaran aktual yang sesuai dengan hasil yang diharapkan. Tidak ditemukan adanya kegagalan fungsionalitas (_failed test case_) pada seluruh modul yang diuji.
-
-Hasil ini menunjukkan bahwa seluruh kebutuhan fungsional yang telah didefinisikan pada Tabel 3.1 (FR-01 hingga FR-06) telah berhasil diimplementasikan dan berfungsi dengan baik. Oleh karena itu, dapat disimpulkan bahwa aplikasi SekosWeb telah memenuhi kriteria kelayakan fungsional dan siap untuk memasuki tahap penerapan (_deployment_) sebagaimana diuraikan pada sub-bab 3.5.
+| No. | Skenario Pengujian | Data Masukan | Hasil yang Diharapkan |
+| :-- | :----------------- | :----------- | :-------------------- |
+ | 1 | Menyimpan resep ke daftar favorit | Pengguna menekan tombol "Simpan ke Favorit" pada halaman detail resep | Sistem menyimpan relasi _user-recipe_ ke tabel `saved_recipes` di basis data, menampilkan pesan "Resep berhasil ditambahkan ke Favorit Anda.", dan mengubah tampilan tombol menjadi "Hapus dari Favorit". |
+ | 2 | Menghapus resep dari daftar favorit | Pengguna menekan tombol "Hapus dari Favorit" pada halaman detail resep atau halaman daftar favorit | Sistem menghapus relasi _user-recipe_ dari tabel `saved_recipes`, menampilkan pesan "Resep dihapus dari Favorit Anda.", dan mengubah tampilan tombol kembali menjadi "Simpan ke Favorit". |
+ | 3 | Menyimpan resep yang sudah ada di daftar favorit (duplikat) | Pengguna mencoba menyimpan resep yang sudah ada di daftar favorit melalui manipulasi request | Sistem menggunakan metode `firstOrCreate` sehingga tidak terjadi duplikasi data di basis data. Sistem tetap menampilkan pesan sukses tanpa membuat entri ganda. |
 
 ### 3.5 Tahap Penerapan (Deployment / Rilis)
 
@@ -998,9 +1087,9 @@ Untuk meminimalkan risiko kegagalan fungsionalitas selama proses transisi, renca
 
 #### 3.5.1 Spesifikasi Lingkungan Penerapan (Deployment Environment)
 
-Demi menyimulasikan lingkungan produksi secara akurat untuk keperluan evaluasi, demonstrasi, dan pengujian kelayakan fungsional, aplikasi SekosWeb diterapkan pada lingkungan server lokal (*local staging environment*) yang dikonfigurasi dengan karakteristik menyerupai server produksi web sesungguhnya. Spesifikasi perangkat keras (*hardware*) dan perangkat lunak (*software*) yang digunakan untuk mendukung penerapan aplikasi dijabarkan pada Tabel 3.14 berikut:
+Demi menyimulasikan lingkungan produksi secara akurat untuk keperluan evaluasi, demonstrasi, dan pengujian kelayakan fungsional, aplikasi SekosWeb diterapkan pada lingkungan server lokal (*local staging environment*) yang dikonfigurasi dengan karakteristik menyerupai server produksi web sesungguhnya. Spesifikasi perangkat keras (*hardware*) dan perangkat lunak (*software*) yang digunakan untuk mendukung penerapan aplikasi dijabarkan pada Tabel 3.15 berikut:
 
-<p align="center"><b>Tabel 3.14</b> Spesifikasi Lingkungan Penerapan Aplikasi SekosWeb</p>
+<p align="center"><b>Tabel 3.15</b> Spesifikasi Lingkungan Penerapan Aplikasi SekosWeb</p>
 
 | Kategori | Komponen | Spesifikasi Minimal / Versi | Peran dalam Penerapan |
 | :--- | :--- | :--- | :--- |
@@ -1065,4 +1154,3 @@ Pemeliharaan adaptif dilakukan untuk menyesuaikan aplikasi SekosWeb agar tetap k
 Pemeliharaan perfektif bertujuan untuk meningkatkan performa operasional, efisiensi penggunaan sumber daya server, kegunaan antarmuka (*usability*), dan kemudahan pemeliharaan kode program (*maintainability*) meskipun tidak ada galat yang ditemukan pada sistem. Langkah pemeliharaan perfektif pada SekosWeb dirancang sebagai berikut:
 1. **Mekanisme Penyimpanan Tembolok (*Caching*)**: Mengonfigurasi layanan *Cache* bawaan Laravel untuk menyimpan hasil respons dari Gemini API untuk kueri rencana makan (*meal planner*) atau rekomendasi resep yang bersifat generik. Langkah ini secara signifikan mereduksi waktu tunggu respons (*response latency*) dari rata-rata 5–8 detik pemrosesan API menjadi di bawah 150 milidetik untuk kueri yang sama, sekaligus menghemat konsumsi kuota panggilan API.
 2. **Optimasi Kueri dan Indeks Basis Data**: Melakukan optimasi kueri SQL pada modul katalog resep komunitas dan menambahkan indeks (*database index*) pada kolom-kolom tabel MySQL yang sering digunakan dalam proses pencarian (seperti kolom `is_public` pada tabel `recipes`), guna menjamin kecepatan akses data tetap stabil seiring bertambahnya volume data transaksi pengguna.
-

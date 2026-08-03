@@ -9,7 +9,7 @@
             <span class="text-2xl mr-3 emoji-hover">🤖</span>
             <div>
                 <h3 class="text-sm font-bold font-title text-accent">Resep AI Berhasil Dirancang!</h3>
-                <p class="text-xs mt-1" style="color:var(--text-secondary)">Hidangan ini dirancang khusus berdasarkan bahan dan peralatan kos Anda.</p>
+                <p class="text-xs mt-1" style="color:var(--text-secondary)">Hidangan ini dirancang khusus berdasarkan bahan dan peralatan memasak Anda.</p>
             </div>
         </div>
     @endif
@@ -125,7 +125,7 @@
                     <div class="p-6 rounded-2xl" style="background:var(--accent-subtle); border:1px solid var(--accent-muted)">
                         <span class="text-3xl block mb-2 animate-float">🎉</span>
                         <h3 class="text-sm font-bold font-title text-accent">Ingin Menjelajahi Lebih Banyak Resep?</h3>
-                        <p class="text-xs mt-1 mb-4 leading-relaxed" style="color:var(--text-secondary)">Daftar akun Sekos secara gratis untuk mengakses katalog lengkap resep anak kos lainnya, menggunakan fitur <strong>Isi Kulkas AI</strong>, dan menyusun rencana menu makan mingguan Anda sendiri!</p>
+                        <p class="text-xs mt-1 mb-4 leading-relaxed" style="color:var(--text-secondary)">Daftar akun Sekos secara gratis untuk mengakses katalog lengkap resep komunitas lainnya, menggunakan fitur <strong>Isi Kulkas AI</strong>, dan menyusun rencana menu makan mingguan Anda sendiri!</p>
                         <div class="flex items-center justify-center gap-3">
                             <a href="{{ route('register') }}" class="btn-primary px-5 py-2.5 text-xs">Daftar Sekarang</a>
                             <a href="{{ route('login') }}" class="btn-outline px-5 py-2.5 text-xs">Masuk Sesi</a>

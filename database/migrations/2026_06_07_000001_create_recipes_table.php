@@ -12,18 +12,19 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('recipes', function (Blueprint $table) {
-            $table->id();
-            $table->string('title');
+            $table->increments('recipe_id');
+            $table->string('title', 100);
             $table->text('description')->nullable();
             $table->json('ingredients');
             $table->json('steps');
-            $table->integer('estimated_cost')->default(0);
-            $table->integer('cooking_time')->default(0); // in minutes
-            $table->string('cooking_tool'); // e.g., 'Rice Cooker', 'Kompor Gas', etc.
+            $table->unsignedInteger('estimated_cost')->default(0);
+            $table->unsignedSmallInteger('cooking_time')->default(0); // in minutes
+            $table->string('cooking_tool', 50); // e.g., 'Rice Cooker', 'Kompor Gas', etc.
             $table->json('nutritional_info')->nullable();
             $table->string('image_url')->nullable();
             $table->boolean('is_ai_generated')->default(false);
-            $table->foreignId('user_id')->nullable()->constrained()->onDelete('cascade');
+            $table->unsignedInteger('user_id')->nullable();
+            $table->foreign('user_id')->references('user_id')->on('users')->onDelete('cascade');
             $table->timestamps();
         });
     }

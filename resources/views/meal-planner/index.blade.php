@@ -33,14 +33,17 @@
                                 min="30000" max="500000" step="5000"
                                 class="input-field block w-full pl-10 pr-4 py-3 text-sm font-bold">
                         </div>
-                        <span class="block text-[10px] mt-1.5" style="color:var(--text-muted)">Saran: Rp 80.000 s/d Rp 150.000</span>
+                        @error('weekly_budget')
+                            <span class="block text-xs mt-1" style="color:var(--danger)">{{ $message }}</span>
+                        @enderror
+                        <span class="block text-[10px] mt-1.5" style="color:var(--text-muted)">Batas anggaran: Rp 30.000 s/d Rp 500.000 (Saran: Rp 80.000 s/d Rp 150.000)</span>
                     </div>
 
                     <div>
                         <label for="days" class="block text-xs font-bold mb-1.5 uppercase tracking-wider" style="color:var(--text-secondary)">Durasi Jadwal Makan:</label>
                         <select id="days" name="days" required class="input-field block w-full px-3 py-3 text-sm">
                             <option value="3" {{ old('days', $latestPlan ? count($latestPlan->plan_data['days'] ?? []) : 0) == 3 ? 'selected' : '' }}>3 Hari (Paling Hemat)</option>
-                            <option value="5" {{ old('days', $latestPlan ? count($latestPlan->plan_data['days'] ?? []) : 0) == 5 || !$latestPlan ? 'selected' : '' }}>5 Hari (Kuliah Aktif)</option>
+                            <option value="5" {{ old('days', $latestPlan ? count($latestPlan->plan_data['days'] ?? []) : 0) == 5 || !$latestPlan ? 'selected' : '' }}>5 Hari (Kegiatan Aktif)</option>
                             <option value="7" {{ old('days', $latestPlan ? count($latestPlan->plan_data['days'] ?? []) : 0) == 7 ? 'selected' : '' }}>7 Hari (Satu Minggu Penuh)</option>
                         </select>
                     </div>
@@ -60,8 +63,8 @@
                     </h3>
                     <div class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
                         @foreach($allPlans as $plan)
-                            <div class="flex items-center justify-between p-2.5 rounded-lg text-xs transition-all {{ $latestPlan && $latestPlan->id == $plan->id ? 'bg-emerald-50 border border-emerald-200' : 'bg-muted border border-transparent' }}" style="background: {{ $latestPlan && $latestPlan->id == $plan->id ? 'var(--accent-subtle)' : 'var(--bg-muted)' }}">
-                                <a href="{{ route('meal-planner.index', ['id' => $plan->id]) }}" class="flex-grow font-semibold truncate hover:text-accent mr-2" style="color:var(--text-primary)">
+                            <div class="flex items-center justify-between p-2.5 rounded-lg text-xs transition-all {{ $latestPlan && $latestPlan->meal_plan_id == $plan->meal_plan_id ? 'bg-emerald-50 border border-emerald-200' : 'bg-muted border border-transparent' }}" style="background: {{ $latestPlan && $latestPlan->meal_plan_id == $plan->meal_plan_id ? 'var(--accent-subtle)' : 'var(--bg-muted)' }}">
+                                <a href="{{ route('meal-planner.index', ['id' => $plan->meal_plan_id]) }}" class="flex-grow font-semibold truncate hover:text-accent mr-2" style="color:var(--text-primary)">
                                     <span class="block text-[10px]" style="color:var(--text-muted)">{{ $plan->start_date->format('d M Y') }}</span>
                                     <span>Rp {{ number_format($plan->weekly_budget, 0, ',', '.') }} ({{ count($plan->plan_data['days'] ?? []) }} Hari)</span>
                                 </a>
@@ -352,10 +355,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const phrases = [
         "Menghitung total budget harian...",
         "Membagi budget untuk porsi makan...",
-        "Memilih menu makanan murah khas mahasiswa...",
+        "Memilih menu makanan sehat dan hemat harian...",
         "Mengoptimalkan porsi belanja di pasar...",
         "Merangkum daftar belanja terstruktur...",
-        "Menulis tips praktis belanja anak kos...",
+        "Menulis tips praktis belanja hemat...",
         "Hampir siap! Menyusun kalender makan..."
     ];
 

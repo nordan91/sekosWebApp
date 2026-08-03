@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Recipe extends Model
 {
+    protected $primaryKey = 'recipe_id';
+
     protected $fillable = [
         'title',
         'description',
@@ -42,7 +44,7 @@ class Recipe extends Model
      */
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id', 'user_id');
     }
 
     /**
@@ -50,6 +52,6 @@ class Recipe extends Model
      */
     public function savedByUsers(): BelongsToMany
     {
-        return $this->belongsToMany(User::class, 'saved_recipes');
+        return $this->belongsToMany(User::class, 'saved_recipes', 'recipe_id', 'user_id');
     }
 }

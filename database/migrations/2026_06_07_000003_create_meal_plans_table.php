@@ -12,9 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('meal_plans', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->integer('weekly_budget');
+            $table->increments('meal_plan_id');
+            $table->unsignedInteger('user_id');
+            $table->foreign('user_id')->references('user_id')->on('users')->onDelete('cascade');
+            $table->unsignedInteger('weekly_budget');
             $table->date('start_date');
             $table->json('plan_data');
             $table->timestamps();

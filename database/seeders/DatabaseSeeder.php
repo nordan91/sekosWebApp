@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
         // Create default test user
         $user = User::factory()->create([
             'name' => 'Rahmad Wicaksono',
-            'email' => 'rahmad@mahasiswa.ac.id',
+            'email' => 'rahmad@pengguna.com',
             'password' => bcrypt('password123'),
         ]);
 
@@ -36,7 +36,7 @@ class DatabaseSeeder extends Seeder
             ],
             'steps' => [
                 'Tekan tombol cook pada rice cooker, masukkan margarin dan tunggu hingga meleleh.',
-                'Tumis bawang merah dan bawang putih hingga harum langsung di dalam panci rice cooker.',
+                'Tumis bawang merah and bawang putih hingga harum langsung di dalam panci rice cooker.',
                 'Masukkan telur kocok, orak-arik hingga setengah matang.',
                 'Masukkan nasi dingin, kecap manis, saus tiram, garam, dan kaldu bubuk. Aduk hingga merata.',
                 'Tutup rice cooker, biarkan proses cook selesai sekitar 5-10 menit. Sesekali aduk agar tidak gosong di bagian bawah.',
@@ -52,12 +52,12 @@ class DatabaseSeeder extends Seeder
                 'fat' => '14g'
             ],
             'is_ai_generated' => false,
-            'user_id' => $user->id
+            'user_id' => $user->user_id
         ]);
 
         Recipe::create([
             'title' => 'Sup Telur Tomat Cepat Saji',
-            'description' => 'Sup hangat segar penolong anak kos saat lelah kuliah atau cuaca dingin. Murah meriah dan hanya butuh 10 menit.',
+            'description' => 'Sup hangat segar penolong saat lelah beraktivitas atau cuaca dingin. Murah meriah dan hanya butuh 10 menit.',
             'ingredients' => [
                 '2 butir telur, kocok lepas',
                 '1 buah tomat merah besar, potong dadu',
@@ -85,12 +85,12 @@ class DatabaseSeeder extends Seeder
                 'fat' => '12g'
             ],
             'is_ai_generated' => false,
-            'user_id' => $user->id
+            'user_id' => $user->user_id
         ]);
 
         Recipe::create([
             'title' => 'Orek Tempe Manis Gurih',
-            'description' => 'Lauk kos andalan tahan lama. Rasanya manis, gurih, dan bisa disimpan untuk lauk makan besok hari.',
+            'description' => 'Lauk hemat andalan tahan lama. Rasanya manis, gurih, dan bisa disimpan untuk lauk makan besok hari.',
             'ingredients' => [
                 '1 papan tempe ukuran sedang, potong dadu kecil',
                 '3 siung bawang merah, iris tipis',
@@ -119,7 +119,7 @@ class DatabaseSeeder extends Seeder
                 'fat' => '15g'
             ],
             'is_ai_generated' => false,
-            'user_id' => $user->id
+            'user_id' => $user->user_id
         ]);
     }
 }

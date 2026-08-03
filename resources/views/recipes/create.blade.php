@@ -8,7 +8,7 @@
         <span class="badge badge-accent mb-4 text-[10px]">✍️ Resep Kustom</span>
         <h1 class="text-3xl sm:text-4xl font-extrabold font-title" style="color:var(--text-primary)">Bagikan Kreasi Masakanmu</h1>
         <p class="mt-2 text-sm max-w-lg mx-auto" style="color:var(--text-secondary)">
-            Bagikan resep kreasi andalan kosan Anda dengan mahasiswa kos lainnya.
+            Bagikan resep kreasi andalan Anda dengan pengguna lainnya.
         </p>
     </div>
 

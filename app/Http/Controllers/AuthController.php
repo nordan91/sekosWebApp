@@ -34,7 +34,32 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
+            // Simpan data trial dari session sebelum diregenerasi
+            $pendingTrial = $request->session()->get('pending_trial_recipe');
+
             $request->session()->regenerate();
+
+            if ($pendingTrial) {
+                $recipe = \App\Models\Recipe::create([
+                    'title' => $pendingTrial['title'],
+                    'description' => $pendingTrial['description'],
+                    'ingredients' => $pendingTrial['ingredients'],
+                    'steps' => $pendingTrial['steps'],
+                    'estimated_cost' => $pendingTrial['estimated_cost'] ?? 0,
+                    'cooking_time' => $pendingTrial['cooking_time'] ?? 0,
+                    'cooking_tool' => $pendingTrial['cooking_tool'],
+                    'nutritional_info' => $pendingTrial['nutritional_info'] ?? null,
+                    'is_ai_generated' => true,
+                    'is_public' => false,
+                    'user_id' => Auth::id()
+                ]);
+
+                $request->session()->forget('pending_trial_recipe');
+
+                return redirect()->route('recipes.show', $recipe)
+                    ->with('success', 'Selamat datang! Resep uji coba AI Anda telah berhasil disimpan ke daftar Resep Saya.');
+            }
+
             return redirect()->intended(route('welcome'))
                 ->with('success', 'Selamat datang kembali, ' . Auth::user()->name . '!');
         }

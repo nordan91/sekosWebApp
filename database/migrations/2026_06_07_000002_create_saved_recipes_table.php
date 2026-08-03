@@ -12,9 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('saved_recipes', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->foreignId('recipe_id')->constrained()->onDelete('cascade');
+            $table->increments('saved_recipe_id');
+            $table->unsignedInteger('user_id');
+            $table->foreign('user_id')->references('user_id')->on('users')->onDelete('cascade');
+            $table->unsignedInteger('recipe_id');
+            $table->foreign('recipe_id')->references('recipe_id')->on('recipes')->onDelete('cascade');
             $table->timestamps();
         });
     }

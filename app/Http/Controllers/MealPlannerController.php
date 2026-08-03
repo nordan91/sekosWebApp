@@ -23,7 +23,7 @@ class MealPlannerController extends Controller
 
         if ($selectedId) {
             $latestPlan = MealPlan::where('user_id', Auth::id())
-                ->where('id', $selectedId)
+                ->where('meal_plan_id', $selectedId)
                 ->first();
         }
 
@@ -39,6 +39,8 @@ class MealPlannerController extends Controller
      */
     public function generate(Request $request, GeminiService $gemini)
     {
+        set_time_limit(120);
+
         $request->validate([
             'weekly_budget' => ['required', 'integer', 'min:30000', 'max:500000'],
             'days' => ['required', 'integer', 'min:3', 'max:7'],

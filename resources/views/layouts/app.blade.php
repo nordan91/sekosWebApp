@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ config('app.name', 'Sekos') }} - Asisten Kuliner Anak Kos</title>
+    <title>{{ config('app.name', 'Sekos') }} - Smart Eating & Kitchen Optimization System</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -348,6 +348,10 @@
                         <a href="{{ route('saved-recipes.index') }}" class="nav-link {{ Request::routeIs('saved-recipes.index') ? 'active' : '' }}">
                             <span>❤️</span><span>Favorit</span>
                         </a>
+                    @else
+                        <a href="{{ route('recipes.trial') }}" class="nav-link {{ Request::routeIs('recipes.trial') ? 'active' : '' }}" style="color:var(--accent-text); background:var(--accent-subtle)">
+                            <span>⚡</span><span>Coba Demo AI</span>
+                        </a>
                     @endauth
                 </nav>
 
@@ -444,6 +448,7 @@
                         <button type="submit" class="block w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium" style="color:var(--danger)">Keluar</button>
                     </form>
                 @else
+                    <a href="{{ route('recipes.trial') }}" class="block px-4 py-2.5 rounded-lg text-sm font-medium transition-all" style="{{ Request::routeIs('recipes.trial') ? 'background:var(--accent-subtle);color:var(--accent-text)' : 'color:var(--text-secondary)' }}">⚡ Coba Demo AI</a>
                     <div class="divider my-3"></div>
                     <a href="{{ route('login') }}" class="block px-4 py-2.5 rounded-lg text-sm font-medium" style="color:var(--text-secondary)">Masuk</a>
                     <a href="{{ route('register') }}" class="block btn-primary px-4 py-2.5 text-sm text-center mt-2">Daftar Gratis</a>

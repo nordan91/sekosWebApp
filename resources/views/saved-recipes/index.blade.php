@@ -3,7 +3,7 @@
 @section('content')
 <div class="mb-8 animate-fade-in-up">
     <h1 class="text-3xl font-extrabold font-title" style="color:var(--text-primary)">❤️ Resep Favorit Saya</h1>
-    <p class="mt-1.5 text-sm" style="color:var(--text-secondary)">Kumpulan resep masakan kosan yang telah Anda simpan.</p>
+    <p class="mt-1.5 text-sm" style="color:var(--text-secondary)">Kumpulan resep masakan yang telah Anda simpan.</p>
 </div>
 
 @if($savedRecipes->isEmpty())

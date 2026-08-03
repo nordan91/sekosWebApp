@@ -160,6 +160,8 @@ class RecipeController extends Controller
      */
     public function generate(Request $request, GeminiService $gemini)
     {
+        set_time_limit(120);
+
         $request->validate([
             'ingredients' => ['required', 'array', 'min:1'],
             'cooking_tool' => ['required', 'string'],
@@ -258,6 +260,95 @@ class RecipeController extends Controller
     }
 
     /**
+     * Show the Trial AI Recipe Generator page for guests.
+     */
+    public function showTrialGenerator()
+    {
+        if (Auth::check()) {
+            return redirect()->route('recipes.generator');
+        }
+
+        $commonIngredients = [
+            'Telur', 'Mie Instan', 'Nasi', 'Tahu', 'Tempe', 
+            'Bawang Merah', 'Bawang Putih', 'Cabai', 'Sosis', 'Bakso',
+            'Kecap Manis', 'Saus Tiram', 'Sayur Kol', 'Bayam', 'Kangkung'
+        ];
+
+        return view('recipes.trial', compact('commonIngredients'));
+    }
+
+    /**
+     * Generate a trial recipe using Gemini AI for guests.
+     */
+    public function generateTrial(Request $request, GeminiService $gemini)
+    {
+        set_time_limit(120);
+
+        if (Auth::check()) {
+            return redirect()->route('recipes.generator');
+        }
+
+        // Check if trial has already been used in this session
+        if (session('guest_trial_count', 0) >= 3) {
+            return redirect()->route('recipes.trial')
+                ->with('error', 'Batas uji coba gratis Anda (3 kali) telah tercapai! Silakan daftarkan akun gratis untuk membuat resep AI tanpa batas.');
+        }
+
+        $request->validate([
+            'ingredients' => ['required', 'array', 'min:1'],
+            'cooking_tool' => ['required', 'string'],
+            'preferences' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        $ingredients = $request->input('ingredients');
+        $cookingTool = $request->input('cooking_tool');
+        $preferences = $request->input('preferences');
+
+        // Call Gemini Service
+        $recipeData = $gemini->generateRecipe($ingredients, $cookingTool, $preferences);
+
+        if (!$recipeData) {
+            return back()->with('error', 'Gagal menghasilkan resep dari AI. Silakan coba sesaat lagi dengan bahan yang berbeda.')->withInput();
+        }
+
+        // Save generated recipe temporarily in session for trial
+        session(['pending_trial_recipe' => [
+            'title' => $recipeData['title'],
+            'description' => $recipeData['description'],
+            'ingredients' => $recipeData['ingredients'],
+            'steps' => $recipeData['steps'],
+            'estimated_cost' => $recipeData['estimated_cost'] ?? 0,
+            'cooking_time' => $recipeData['cooking_time'] ?? 0,
+            'cooking_tool' => $recipeData['cooking_tool'] ?? $cookingTool,
+            'nutritional_info' => $recipeData['nutritional_info'] ?? null,
+        ]]);
+
+        // Increment trial count
+        session(['guest_trial_count' => session('guest_trial_count', 0) + 1]);
+
+        return redirect()->route('recipes.trial.preview');
+    }
+
+    /**
+     * Preview the trial generated AI recipe.
+     */
+    public function previewTrialGenerator()
+    {
+        if (Auth::check()) {
+            return redirect()->route('recipes.generator');
+        }
+
+        $recipe = session('pending_trial_recipe');
+
+        if (!$recipe) {
+            return redirect()->route('recipes.trial')
+                ->with('error', 'Tidak ada resep trial yang sedang ditinjau.');
+        }
+
+        return view('recipes.trial-preview', compact('recipe'));
+    }
+
+    /**
      * Display the specified recipe.
      */
     public function show(Recipe $recipe)
@@ -271,7 +362,7 @@ class RecipeController extends Controller
         $isSaved = false;
         if (Auth::check()) {
             $isSaved = SavedRecipe::where('user_id', Auth::id())
-                ->where('recipe_id', $recipe->id)
+                ->where('recipe_id', $recipe->recipe_id)
                 ->exists();
         }
 
@@ -285,7 +376,7 @@ class RecipeController extends Controller
     {
         SavedRecipe::firstOrCreate([
             'user_id' => Auth::id(),
-            'recipe_id' => $recipe->id
+            'recipe_id' => $recipe->recipe_id
         ]);
 
         return back()->with('success', 'Resep berhasil ditambahkan ke Favorit Anda.');
@@ -297,7 +388,7 @@ class RecipeController extends Controller
     public function removeFavorite(Recipe $recipe)
     {
         SavedRecipe::where('user_id', Auth::id())
-            ->where('recipe_id', $recipe->id)
+            ->where('recipe_id', $recipe->recipe_id)
             ->delete();
 
         return back()->with('success', 'Resep dihapus dari Favorit Anda.');

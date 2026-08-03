@@ -621,4 +621,77 @@ test('cancelling generated recipe from preview clears session and does not save 
     ]);
 });
 
+test('guest can access trial generator page', function () {
+    $response = $this->get('/trial');
+    $response->assertStatus(200);
+    $response->assertSee('Coba AI SekosWeb');
+});
+
+test('guest can generate trial recipe successfully', function () {
+    $this->mock(App\Services\GeminiService::class, function ($mock) {
+        $mock->shouldReceive('generateRecipe')->andReturn([
+            'title' => 'Resep Trial AI',
+            'description' => 'Resep uji coba mode tamu.',
+            'ingredients' => ['Telur', 'Mie Instan'],
+            'steps' => ['Rebus mie', 'Masukkan telur'],
+            'cooking_tool' => 'Panci',
+            'estimated_cost' => 6000,
+            'cooking_time' => 5,
+            'nutritional_info' => ['calories' => '350 kcal', 'protein' => '12g', 'carbs' => '40g', 'fat' => '8g']
+        ]);
+    });
+
+    $response = $this->post('/trial', [
+        'ingredients' => ['Telur', 'Mie Instan'],
+        'cooking_tool' => 'Panci',
+    ]);
+
+    $response->assertRedirect(route('recipes.trial.preview'));
+    $response->assertSessionHas('pending_trial_recipe');
+    $response->assertSessionHas('guest_trial_count', 1);
+});
+
+test('guest is blocked from generating a fourth trial recipe', function () {
+    $response = $this->withSession(['guest_trial_count' => 3])
+        ->post('/trial', [
+            'ingredients' => ['Telur'],
+            'cooking_tool' => 'Wajan',
+        ]);
+
+    $response->assertRedirect(route('recipes.trial'));
+    $response->assertSessionHas('error', 'Batas uji coba gratis Anda (3 kali) telah tercapai! Silakan daftarkan akun gratis untuk membuat resep AI tanpa batas.');
+});
+
+test('trial recipe is automatically saved to database after successful login', function () {
+    $user = User::factory()->create([
+        'password' => bcrypt('password123'),
+    ]);
+
+    $trialRecipeData = [
+        'title' => 'Resep Trial Yang Tersimpan',
+        'description' => 'Resep trial sukses.',
+        'ingredients' => ['Nasi', 'Telur'],
+        'steps' => ['Campur semua'],
+        'cooking_tool' => 'Wajan',
+        'estimated_cost' => 5000,
+        'cooking_time' => 10,
+        'nutritional_info' => null
+    ];
+
+    $response = $this->withSession(['pending_trial_recipe' => $trialRecipeData])
+        ->post('/login', [
+            'email' => $user->email,
+            'password' => 'password123',
+        ]);
+
+    $recipe = Recipe::where('title', 'Resep Trial Yang Tersimpan')->first();
+    expect($recipe)->not->toBeNull();
+    expect($recipe->user_id)->toBe($user->id);
+    expect($recipe->is_ai_generated)->toBeTrue();
+
+    $response->assertRedirect(route('recipes.show', $recipe));
+    $response->assertSessionMissing('pending_trial_recipe');
+});
+
+
 

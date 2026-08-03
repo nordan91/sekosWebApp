@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Route;
 
 // Public Guest Routes
 Route::get('/', [RecipeController::class, 'welcome'])->name('welcome');
+Route::get('/trial', [RecipeController::class, 'showTrialGenerator'])->name('recipes.trial');
+Route::post('/trial', [RecipeController::class, 'generateTrial'])->name('recipes.trial.generate');
+Route::get('/trial/preview', [RecipeController::class, 'previewTrialGenerator'])->name('recipes.trial.preview');
 
 // Authentication Routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

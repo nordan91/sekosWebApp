@@ -5,9 +5,9 @@
     <!-- Header -->
     <div class="text-center mb-8 animate-fade-in-up">
         <span class="badge badge-accent mb-4 text-[10px]">🍳 Asisten AI</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold font-title" style="color:var(--text-primary)">Isi Kulkas Kosan</h1>
+        <h1 class="text-3xl sm:text-4xl font-extrabold font-title" style="color:var(--text-primary)">Isi Kulkas Anda</h1>
         <p class="mt-2 text-sm max-w-lg mx-auto" style="color:var(--text-secondary)">
-            Pilih sisa bahan di kos. AI akan merancang resep lezat yang sesuai kantong Anda.
+            Pilih sisa bahan di kulkas Anda. AI akan merancang resep lezat yang sesuai anggaran Anda.
         </p>
     </div>
 
@@ -218,7 +218,7 @@
                 <div class="absolute inset-0 rounded-full animate-spin" style="border:3px solid var(--accent); border-top-color:transparent"></div>
             </div>
             <h2 class="text-lg font-bold font-title mb-1" style="color:var(--text-primary)">AI sedang memasak...</h2>
-            <p id="rotating-loading-text" class="text-xs font-semibold text-accent h-5 transition-opacity">Membuka lemari kosan...</p>
+            <p id="rotating-loading-text" class="text-xs font-semibold text-accent h-5 transition-opacity">Membuka kulkas Anda...</p>
             <p class="text-[11px] mt-3" style="color:var(--text-muted)">Estimasi biaya, langkah memasak, dan gizi sedang dihitung.</p>
         </div>
     </div>
@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const overlay = document.getElementById('ai-loading-overlay');
     const customInput = document.getElementById('custom_ingredients');
     const textEl = document.getElementById('rotating-loading-text');
-    const phrases = ["Membuka lemari kosan...","Mengecek sisa telur...","Mencari panci bersih...","Mencocokkan bahan & alat...","Memanggil koki AI Sekos...","Meracik bumbu hemat...","Menghitung biaya pasar...","Menghitung kalori...","Hampir siap!"];
+    const phrases = ["Membuka kulkas Anda...","Mengecek sisa telur...","Mencari panci bersih...","Mencocokkan bahan & alat...","Memanggil koki AI Sekos...","Meracik bumbu hemat...","Menghitung biaya pasar...","Menghitung kalori...","Hampir siap!"];
     let idx = 0;
 
     if (form && overlay) {

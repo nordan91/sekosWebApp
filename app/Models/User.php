@@ -13,6 +13,8 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    protected $primaryKey = 'user_id';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -52,7 +54,7 @@ class User extends Authenticatable
      */
     public function recipes()
     {
-        return $this->hasMany(Recipe::class);
+        return $this->hasMany(Recipe::class, 'user_id', 'user_id');
     }
 
     /**
@@ -60,7 +62,7 @@ class User extends Authenticatable
      */
     public function savedRecipes()
     {
-        return $this->belongsToMany(Recipe::class, 'saved_recipes');
+        return $this->belongsToMany(Recipe::class, 'saved_recipes', 'user_id', 'recipe_id');
     }
 
     /**
@@ -68,6 +70,6 @@ class User extends Authenticatable
      */
     public function mealPlans()
     {
-        return $this->hasMany(MealPlan::class);
+        return $this->hasMany(MealPlan::class, 'user_id', 'user_id');
     }
 }
